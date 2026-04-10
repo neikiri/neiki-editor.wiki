@@ -1,0 +1,166 @@
+<div align="center">
+
+# 🖊️ Neiki Editor Wiki
+
+**Lightweight WYSIWYG Rich Text Editor**
+*Zero dependencies · 30+ tools · Light & Dark themes*
+
+[![Version](https://img.shields.io/badge/Version-2.0.0-2563EB?style=for-the-badge&logo=semantic-release&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor)
+[![License](https://img.shields.io/badge/License-MIT-2563EB?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor/blob/main/LICENSE)
+
+</div>
+
+---
+
+## 👋 Welcome
+
+Welcome to the official **Neiki Editor** documentation wiki! Here you'll find everything you need to install, configure, extend, and integrate the editor into your projects.
+
+> [!TIP]
+> New to Neiki Editor? Start with the **[Getting Started](Getting-Started)** guide — you'll have a working editor in under 2 minutes.
+
+---
+
+## 📖 Wiki Pages
+
+| Page | Description |
+|------|-------------|
+| **[🚀 Getting Started](Getting-Started)** | Installation, CDN setup, and your first editor |
+| **[⚙️ Configuration](Configuration)** | All configuration options explained in detail |
+| **[🔧 Toolbar Reference](Toolbar-Reference)** | Complete list of 30+ toolbar buttons |
+| **[🔌 Plugin API](Plugin-API)** | Build custom plugins and extend the editor |
+| **[🔗 Integration Guide](Integration-Guide)** | PHP, Vue.js, React, and AJAX examples |
+| **[🧩 Advanced Features](Advanced-Features)** | Tables, images, themes, find & replace, and more |
+
+---
+
+## ⚡ Quick Start
+
+```html
+<!-- 1. Include assets -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.0.0/dist/neiki-editor.css">
+<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.0.0/dist/neiki-editor.js"></script>
+
+<!-- 2. Create a textarea -->
+<textarea id="editor"></textarea>
+
+<!-- 3. Initialize -->
+<script>
+  const editor = new NeikiEditor('#editor');
+</script>
+```
+
+> [!NOTE]
+> That's it — **zero config** required. The editor replaces the `<textarea>` with a full-featured WYSIWYG editor automatically.
+
+---
+
+## 🌟 Key Features
+
+<table>
+<tr>
+<td width="50%">
+
+### ✍️ Rich Text Editing
+- Bold, italic, underline, strikethrough
+- Headings (H1–H6), font size, font family
+- Text & background colors
+- Subscript, superscript
+
+</td>
+<td width="50%">
+
+### 📊 Advanced Content
+- Table creation with context menu
+- Image upload (URL, file, drag & drop)
+- Emoji & special characters pickers
+- Blockquotes, horizontal rules, lists
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 🎨 Themes & UI
+- Light & Dark themes with toggle
+- Floating toolbar on text selection
+- Fullscreen editing mode
+- Status bar (word count, block type)
+
+</td>
+<td width="50%">
+
+### 🔌 Developer Friendly
+- Zero dependencies
+- Plugin API for custom extensions
+- PHP integration helper included
+- Vue.js & React compatible
+
+</td>
+</tr>
+</table>
+
+---
+
+## ⌨️ Keyboard Shortcuts
+
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl+B` | Bold |
+| `Ctrl+I` | Italic |
+| `Ctrl+U` | Underline |
+| `Ctrl+K` | Insert Link |
+| `Ctrl+Z` | Undo |
+| `Ctrl+Y` / `Ctrl+Shift+Z` | Redo |
+| `Tab` | Indent |
+| `Shift+Tab` | Outdent |
+
+---
+
+## 🌐 Browser Support
+
+| Browser | Support |
+|---------|---------|
+| Chrome | ✅ Latest |
+| Firefox | ✅ Latest |
+| Safari | ✅ Latest |
+| Edge | ✅ Latest |
+| Opera | ✅ Latest |
+
+> [!IMPORTANT]
+> Neiki Editor relies on `contentEditable` and `document.execCommand`, which are supported in all modern browsers. Internet Explorer is **not** supported.
+
+---
+
+## 📁 Project Structure
+
+```
+neiki-editor/
+├── dist/
+│   ├── neiki-editor.js       # Editor core
+│   └── neiki-editor.css      # Editor styles
+├── demo/
+│   └── index.html            # Interactive demo page
+├── php/
+│   └── neiki-editor.php      # PHP integration helper
+├── logo.png
+├── package.json
+├── README.md
+├── LICENSE
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+└── SECURITY.md
+```
+
+---
+
+## 📄 License
+
+Neiki Editor is released under the **MIT License**. See [LICENSE](https://github.com/neikiri/neiki-editor/blob/main/LICENSE) for details.
+
+---
+
+<div align="center">
+  <sub>Made with ❤️ for the web community</sub>
+</div>
