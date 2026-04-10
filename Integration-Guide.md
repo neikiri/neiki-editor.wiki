@@ -84,8 +84,8 @@ If you prefer not to use the helper class:
 
 ```php
 <head>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.0.0/dist/neiki-editor.css">
-    <script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.0.0/dist/neiki-editor.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.1.0/dist/neiki-editor.css">
+    <script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.1.0/dist/neiki-editor.js"></script>
 </head>
 
 <body>
@@ -107,7 +107,33 @@ If you prefer not to use the helper class:
 
 ## 💾 AJAX Save
 
-Save content asynchronously without a full page refresh:
+Save content asynchronously without a full page refresh.
+
+### Using `onSave` (Recommended)
+
+The `onSave` callback is triggered when the user presses **Ctrl+S** or clicks **Save** in the More menu (⋯):
+
+```javascript
+const editor = new NeikiEditor('#editor', {
+    onSave: function(content) {
+        fetch('/api/articles/save', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+            },
+            body: JSON.stringify({ content })
+        })
+        .then(response => response.json())
+        .then(data => console.log('Saved:', data))
+        .catch(error => console.error('Save failed:', error));
+    }
+});
+```
+
+### Using `onChange` with Debounce
+
+For auto-saving on every content change:
 
 ```javascript
 const editor = new NeikiEditor('#editor', {
@@ -121,12 +147,8 @@ const editor = new NeikiEditor('#editor', {
             body: JSON.stringify({ content })
         })
         .then(response => response.json())
-        .then(data => {
-            console.log('Saved:', data);
-        })
-        .catch(error => {
-            console.error('Save failed:', error);
-        });
+        .then(data => console.log('Saved:', data))
+        .catch(error => console.error('Save failed:', error));
     }, 2000)
 });
 
@@ -141,7 +163,7 @@ function debounce(fn, delay) {
 ```
 
 > [!TIP]
-> A 2-second debounce prevents excessive API calls while the user is typing. Adjust the delay based on your needs.
+> Use `onSave` for explicit saves (user-initiated), or `onChange` with debounce for auto-saving. A 2-second debounce prevents excessive API calls while the user is typing.
 
 ---
 
@@ -299,10 +321,10 @@ function ArticleForm() {
 
 @once
 @push('styles')
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.0.0/dist/neiki-editor.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.1.0/dist/neiki-editor.css">
 @endpush
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.0.0/dist/neiki-editor.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.1.0/dist/neiki-editor.js"></script>
 @endpush
 @endonce
 
