@@ -30,6 +30,9 @@ const editor = new NeikiEditor('#editor', {
 | `theme` | `string` | `'light'` | Initial theme — `'light'` or `'dark'` |
 | `toolbar` | `array` | *(see below)* | Array of toolbar button identifiers |
 | `onChange` | `function\|null` | `null` | Callback fired on every content change |
+| `onSave` | `function\|null` | `null` | Callback fired on save (Ctrl+S or More menu → Save) |
+| `onFocus` | `function\|null` | `null` | Callback fired when editor gains focus |
+| `onBlur` | `function\|null` | `null` | Callback fired when editor loses focus |
 | `onReady` | `function\|null` | `null` | Callback fired once the editor is fully initialized |
 
 ---
@@ -88,11 +91,11 @@ An array defining which buttons appear in the toolbar and in what order. Use `'|
 ```javascript
 new NeikiEditor('#editor', {
     toolbar: [
-        'undo', 'redo', '|',
+        'viewCode', 'undo', 'redo', 'findReplace', '|',
         'bold', 'italic', 'underline', '|',
         'heading', 'fontSize', '|',
-        'link', 'image', 'table', '|',
-        'fullscreen', 'themeToggle', 'print'
+        'insertDropdown', '|',
+        'moreMenu'
     ]
 });
 ```
@@ -101,23 +104,22 @@ new NeikiEditor('#editor', {
 
 ```javascript
 [
-    'undo', 'redo', '|',
-    'bold', 'italic', 'underline', 'strikethrough', '|',
-    'heading', 'fontSize', 'fontFamily', '|',
+    'viewCode', 'undo', 'redo', 'findReplace', '|',
+    'bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'removeFormat', '|',
+    'heading', 'fontFamily', 'fontSize', '|',
     'foreColor', 'backColor', '|',
     'alignLeft', 'alignCenter', 'alignRight', 'alignJustify', '|',
-    'bulletList', 'numberedList', '|',
     'indent', 'outdent', '|',
-    'link', 'image', 'table', '|',
-    'blockquote', 'viewCode', 'horizontalRule', '|',
-    'subscript', 'superscript', 'removeFormat', '|',
-    'findReplace', 'emoji', 'specialChars', '|',
-    'fullscreen', 'themeToggle', 'print'
+    'bulletList', 'numberedList', 'blockquote', 'horizontalRule', '|',
+    'insertDropdown', '|',
+    'moreMenu'
 ]
 ```
 
+The `insertDropdown` item consolidates Link, Image, Table, Emoji, and Symbol into a single dropdown button. The `moreMenu` item provides Save, Preview, Download, Print, Autosave, Clear all, Toggle Theme, and Fullscreen in a dropdown pushed to the right edge of the toolbar.
+
 > [!NOTE]
-> The `autosave` button is **not** included in the default toolbar. Add it manually if you want autosave functionality. See the **[Advanced Features](Advanced-Features)** page.
+> You can still use standalone toolbar items like `link`, `image`, `table`, `emoji`, `specialChars`, `fullscreen`, `themeToggle`, `autosave`, `print` directly in the toolbar array if you prefer individual buttons.
 
 For a complete list of all buttons, see **[Toolbar Reference](Toolbar-Reference)**.
 
@@ -146,6 +148,27 @@ new NeikiEditor('#editor', {
 >     });
 > }, 2000)
 > ```
+
+---
+
+### `onSave`
+
+Called when the user presses **Ctrl+S** or clicks **Save** in the More menu (⋯). Receives the HTML content string and the editor instance.
+
+```javascript
+new NeikiEditor('#editor', {
+    onSave: function(content, editor) {
+        fetch('/api/save', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ content })
+        });
+    }
+});
+```
+
+> [!TIP]
+> Unlike `onChange`, `onSave` is triggered only on explicit user action (keyboard shortcut or menu), making it ideal for save-to-server logic without needing debounce.
 
 ---
 
@@ -188,24 +211,24 @@ const editor = new NeikiEditor('#editor', {
     readonly: false,
     theme: 'light',
     toolbar: [
-        'undo', 'redo', '|',
-        'bold', 'italic', 'underline', 'strikethrough', '|',
-        'heading', 'fontSize', 'fontFamily', '|',
+        'viewCode', 'undo', 'redo', 'findReplace', '|',
+        'bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'removeFormat', '|',
+        'heading', 'fontFamily', 'fontSize', '|',
         'foreColor', 'backColor', '|',
         'alignLeft', 'alignCenter', 'alignRight', 'alignJustify', '|',
-        'bulletList', 'numberedList', '|',
         'indent', 'outdent', '|',
-        'link', 'image', 'table', '|',
-        'blockquote', 'viewCode', 'horizontalRule', '|',
-        'subscript', 'superscript', 'removeFormat', '|',
-        'findReplace', 'emoji', 'specialChars', '|',
-        'fullscreen', 'themeToggle', 'print'
+        'bulletList', 'numberedList', 'blockquote', 'horizontalRule', '|',
+        'insertDropdown', '|',
+        'moreMenu'
     ],
     onChange: function(content, editor) {
         console.log('Content length:', content.length);
     },
+    onSave: function(content, editor) {
+        console.log('Save triggered');
+    },
     onReady: function(editor) {
-        console.log('Neiki Editor v2.0.0 initialized');
+        console.log('Neiki Editor v2.1.0 initialized');
     }
 });
 ```
