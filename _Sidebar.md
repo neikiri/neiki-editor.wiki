@@ -22,4 +22,4 @@
 
 ---
 
-<sub>v2.0.0 · [MIT License](https://github.com/neikiri/neiki-editor/blob/main/LICENSE)</sub>
+<sub>v2.1.0 · [MIT License](https://github.com/neikiri/neiki-editor/blob/main/LICENSE)</sub>
