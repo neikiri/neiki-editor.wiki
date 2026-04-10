@@ -5,7 +5,7 @@
 **Lightweight WYSIWYG Rich Text Editor**
 *Zero dependencies · 30+ tools · Light & Dark themes*
 
-[![Version](https://img.shields.io/badge/Version-2.0.0-2563EB?style=for-the-badge&logo=semantic-release&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor)
+[![Version](https://img.shields.io/badge/Version-2.1.0-2563EB?style=for-the-badge&logo=semantic-release&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor)
 [![License](https://img.shields.io/badge/License-MIT-2563EB?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor/blob/main/LICENSE)
 
 </div>
@@ -38,8 +38,8 @@ Welcome to the official **Neiki Editor** documentation wiki! Here you'll find ev
 
 ```html
 <!-- 1. Include assets -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.0.0/dist/neiki-editor.css">
-<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.0.0/dist/neiki-editor.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.1.0/dist/neiki-editor.css">
+<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.1.0/dist/neiki-editor.js"></script>
 
 <!-- 2. Create a textarea -->
 <textarea id="editor"></textarea>
@@ -86,6 +86,7 @@ Welcome to the official **Neiki Editor** documentation wiki! Here you'll find ev
 - Floating toolbar on text selection
 - Fullscreen editing mode
 - Status bar (word count, block type)
+- Insert dropdown & More menu (⋯)
 
 </td>
 <td width="50%">
@@ -95,6 +96,7 @@ Welcome to the official **Neiki Editor** documentation wiki! Here you'll find ev
 - Plugin API for custom extensions
 - PHP integration helper included
 - Vue.js & React compatible
+- Save, Preview, Download, Print built-in
 
 </td>
 </tr>
@@ -110,6 +112,7 @@ Welcome to the official **Neiki Editor** documentation wiki! Here you'll find ev
 | `Ctrl+I` | Italic |
 | `Ctrl+U` | Underline |
 | `Ctrl+K` | Insert Link |
+| `Ctrl+S` | Save (triggers `onSave` callback) |
 | `Ctrl+Z` | Undo |
 | `Ctrl+Y` / `Ctrl+Shift+Z` | Redo |
 | `Tab` | Indent |
@@ -141,6 +144,7 @@ neiki-editor/
 │   └── neiki-editor.css      # Editor styles
 ├── demo/
 │   └── index.html            # Interactive demo page
+│   └── logo.png              # Demo logo
 ├── php/
 │   └── neiki-editor.php      # PHP integration helper
 ├── logo.png
