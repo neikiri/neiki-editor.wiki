@@ -9,14 +9,15 @@ Complete reference for all toolbar buttons available in Neiki Editor. Use the `t
 ```javascript
 new NeikiEditor('#editor', {
     toolbar: [
-        'bold', 'italic', '|',    // '|' = visual separator
-        'link', 'image'
+        'bold', 'italic', '|',    // '|' = visual separator (also defines wrapping groups)
+        'insertDropdown', '|',
+        'moreMenu'
     ]
 });
 ```
 
 > [!TIP]
-> You can include any combination of buttons in any order. Use `'|'` between groups for visual clarity.
+> You can include any combination of buttons in any order. Use `'|'` between groups for visual clarity. Groups of buttons between separators wrap as whole units on smaller screens.
 
 ---
 
@@ -35,21 +36,33 @@ Basic text formatting commands.
 | `removeFormat` | T̸ | Remove all formatting from selection | — |
 
 > [!NOTE]
-> Formatting commands apply to the current text selection. If no text is selected, the formatting will apply to text typed after the cursor position.
+> When no text is selected, formatting commands (including Remove Formatting) automatically expand to the **word at the cursor position**. This means you can place your cursor inside a word and apply bold, italic, etc. without manually selecting the word first.
 
 ---
 
 ## 🎨 Text Style
 
-Dropdowns and pickers for styling text.
+Dropdowns, widgets and pickers for styling text.
 
 | Button | Type | Description |
 |--------|------|-------------|
-| `heading` | Dropdown | Paragraph, H1, H2, H3, H4, H5, H6 |
-| `fontSize` | Dropdown | 10px, 12px, 14px, 16px, 18px, 20px, 24px, 28px, 32px, 36px |
-| `fontFamily` | Dropdown | Arial, Georgia, Courier New, Times New Roman, Verdana, and more |
+| `heading` | Select | Paragraph, H1, H2, H3, H4, H5, H6. Always defaults to Paragraph — never shows empty. |
+| `fontSize` | Widget | Font size widget with **[−]** / **[+]** buttons, text input, and dropdown of presets: 8, 9, 10, 11, 12, 14, 18, 24, 30, 36, 48, 60, 72, 96 |
+| `fontFamily` | Select | Sans Serif (Arial), Serif (Georgia), Monospace (Consolas), Cursive (Comic Sans MS) |
 | `foreColor` | Color Picker | Text color — includes palette + reset button |
 | `backColor` | Color Picker | Background highlight color — includes palette + reset button |
+
+### Font Size Widget
+
+The `fontSize` toolbar item renders a custom widget instead of a simple dropdown:
+
+- **[−]** button — decrease size by 1px
+- **Text input** — shows current size, type a custom value and press Enter
+- **[+]** button — increase size by 1px
+- **Dropdown** — click the input to show preset sizes
+
+> [!NOTE]
+> The font size widget preserves your text selection when clicking the +/− buttons or selecting a preset size from the dropdown.
 
 ### Color Picker Details
 
@@ -82,19 +95,20 @@ Control text alignment, lists, and indentation.
 
 ---
 
-## ➕ Insert Elements
+## ➕ Insert Dropdown
 
-Insert rich content into the editor.
+The `insertDropdown` toolbar item renders a single **Insert** button (➕) that opens a dropdown containing:
 
-| Button | Description |
-|--------|-------------|
-| `link` | Insert or edit a hyperlink (opens a modal dialog) |
-| `image` | Insert image via URL or file upload (opens a modal dialog) |
-| `table` | Insert a table with custom rows, columns, and optional header |
-| `blockquote` | Toggle block quote on the current block |
-| `horizontalRule` | Insert a horizontal line (`<hr>`) |
-| `emoji` | Open emoji picker (100+ emojis) |
-| `specialChars` | Open special characters picker (©, ®, €, π, Ω, arrows, etc.) |
+| Item | Description |
+|------|-------------|
+| **Link** | Insert or edit a hyperlink (opens a modal dialog) |
+| **Image** | Insert image via URL or file upload (opens a modal dialog) |
+| **Table** | Insert a table with custom rows, columns, and optional header |
+| **Emoji** | Open emoji picker (100+ emojis) |
+| **Symbol** | Open special characters picker (©, ®, €, π, Ω, arrows, etc.) |
+
+> [!TIP]
+> You can still use `link`, `image`, `table`, `emoji`, `specialChars` as standalone toolbar buttons if you prefer individual icons instead of the consolidated dropdown.
 
 ### Link Dialog
 
@@ -116,11 +130,20 @@ The image modal offers two ways to add images:
 
 Both pickers open a grid popup positioned below the toolbar button. Click any character to insert it at the cursor position.
 
+### Other Insert Buttons
+
+These buttons are available as standalone toolbar items:
+
+| Button | Description |
+|--------|-------------|
+| `blockquote` | Toggle block quote on the current block |
+| `horizontalRule` | Insert a horizontal line (`<hr>`) |
+
 ---
 
 ## 🛠️ Tools
 
-Utility buttons for editor control.
+Standalone utility buttons for the toolbar.
 
 | Button | Description | Shortcut |
 |--------|-------------|----------|
@@ -128,10 +151,6 @@ Utility buttons for editor control.
 | `redo` | Redo the last undone action | `Ctrl+Y` / `Ctrl+Shift+Z` |
 | `findReplace` | Open Find & Replace bar with regex support | — |
 | `viewCode` | Toggle HTML source code view | — |
-| `fullscreen` | Toggle fullscreen editing mode | — |
-| `themeToggle` | Switch between Light and Dark theme | — |
-| `autosave` | Toggle autosave to localStorage | — |
-| `print` | Open browser print dialog for editor content | — |
 
 ### Find & Replace Features
 
@@ -143,19 +162,36 @@ Utility buttons for editor control.
 | **Replace** | Replace the current match |
 | **Replace All** | Replace all matches at once |
 
+---
+
+## ⋯ More Menu
+
+The `moreMenu` toolbar item renders a **⋯** button pushed to the right edge of the toolbar. It opens a dropdown containing:
+
+| Item | Description |
+|------|-------------|
+| **Save** | Trigger the `onSave` callback (also available via **Ctrl+S**) |
+| **Preview** | Open a preview modal showing the rendered content |
+| **Download** | Download the editor content as an HTML file |
+| **Print** | Open the browser print dialog for editor content |
+| **Autosave** | Toggle autosave to `localStorage` (shows status badge) |
+| **Clear all** | Clear all editor content (styled in red as a destructive action) |
+| **Toggle Theme** | Switch between Light ☀️ and Dark 🌙 theme |
+| **Fullscreen** | Toggle fullscreen editing mode |
+
 ### Theme Toggle
 
-The `themeToggle` button switches between Light ☀️ and Dark 🌙 themes. The selected theme **persists across page reloads** via `localStorage`.
+The theme toggle in the More menu switches between Light and Dark themes. The selected theme **persists across page reloads** via `localStorage`.
 
 > [!TIP]
-> You can also toggle the theme programmatically: `editor.toggleTheme();`
+> You can also toggle the theme programmatically: `editor.toggleTheme();` or set a specific theme: `editor.setTheme('dark');`
 
 ### Autosave
 
 > [!CAUTION]
-> The `autosave` button is **not included** in the default toolbar. It's designed for development/testing. For production, use the `onChange` callback to save content to your backend.
+> Autosave is designed for **development and testing**. For production, use the `onSave` or `onChange` callback to save content to your backend.
 
-When enabled, autosave stores content to `localStorage` every 5 seconds. Content is restored on page reload **only** if autosave was active.
+When enabled, autosave stores content to `localStorage`. Content is restored on page reload **only** if autosave was active. The status bar shows the autosave state.
 
 ---
 
@@ -185,32 +221,29 @@ new NeikiEditor('#editor', {
     toolbar: [
         'bold', 'italic', 'underline', '|',
         'heading', '|',
-        'bulletList', 'numberedList', '|',
-        'link', 'image', '|',
-        'undo', 'redo'
+        'insertDropdown', '|',
+        'undo', 'redo', '|',
+        'moreMenu'
     ]
 });
 ```
 
-## 🔥 Full-Featured Toolbar Example
+## 🔥 Full-Featured Toolbar Example (Default)
 
-For a complete editing experience:
+The default toolbar configuration includes all available features:
 
 ```javascript
 new NeikiEditor('#editor', {
     toolbar: [
-        'undo', 'redo', '|',
-        'bold', 'italic', 'underline', 'strikethrough', '|',
-        'heading', 'fontSize', 'fontFamily', '|',
+        'viewCode', 'undo', 'redo', 'findReplace', '|',
+        'bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'removeFormat', '|',
+        'heading', 'fontFamily', 'fontSize', '|',
         'foreColor', 'backColor', '|',
         'alignLeft', 'alignCenter', 'alignRight', 'alignJustify', '|',
-        'bulletList', 'numberedList', '|',
         'indent', 'outdent', '|',
-        'link', 'image', 'table', '|',
-        'blockquote', 'viewCode', 'horizontalRule', '|',
-        'subscript', 'superscript', 'removeFormat', '|',
-        'findReplace', 'emoji', 'specialChars', '|',
-        'fullscreen', 'themeToggle', 'autosave', 'print'
+        'bulletList', 'numberedList', 'blockquote', 'horizontalRule', '|',
+        'insertDropdown', '|',
+        'moreMenu'
     ]
 });
 ```
