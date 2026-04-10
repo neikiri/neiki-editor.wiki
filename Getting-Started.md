@@ -11,8 +11,8 @@ Get Neiki Editor up and running in your project in under 2 minutes.
 The fastest way to get started — no downloads, no build tools.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.0.0/dist/neiki-editor.css">
-<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.0.0/dist/neiki-editor.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.1.0/dist/neiki-editor.css">
+<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.1.0/dist/neiki-editor.js"></script>
 ```
 
 > [!TIP]
@@ -76,8 +76,8 @@ Here's a full working HTML page:
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neiki Editor Demo</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.0.0/dist/neiki-editor.css">
-    <script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.0.0/dist/neiki-editor.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.1.0/dist/neiki-editor.css">
+    <script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.1.0/dist/neiki-editor.js"></script>
 </head>
 <body>
     <h1>My Editor</h1>
@@ -140,15 +140,14 @@ After the user edits content, retrieve it for saving:
 const html = editor.getContent();
 
 // Get plain text (no HTML tags)
-const text = editor.getContent().replace(/<[^>]*>/g, '');
+const text = editor.getText();
 
 // Check if editor is empty
-const contentArea = editor.contentArea;
-const isEmpty = !contentArea.textContent.trim();
+const empty = editor.isEmpty();
 ```
 
 > [!TIP]
-> Use the `onChange` callback for real-time content tracking, or retrieve content on form submit.
+> Use the `onChange` callback for real-time content tracking, the `onSave` callback for explicit saves (triggered by **Ctrl+S** or the More menu → Save), or retrieve content on form submit.
 
 ---
 
