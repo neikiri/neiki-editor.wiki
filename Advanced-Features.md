@@ -111,9 +111,16 @@ new NeikiEditor('#editor', {
 editor.toggleTheme();
 ```
 
-**Via toolbar button:**
+**Via the More menu (⋯):**
 
-Add `'themeToggle'` to your toolbar config (included by default). The button shows a ☀️ sun icon in light mode and a 🌙 moon icon in dark mode.
+The default toolbar includes `'moreMenu'` which contains a **Toggle Theme** item. The icon shows a ☀️ sun in light mode and a 🌙 moon in dark mode.
+
+**Set a specific theme:**
+
+```javascript
+editor.setTheme('dark');
+editor.setTheme('light');
+```
 
 ### Theme Persistence
 
@@ -171,27 +178,15 @@ When Regex Mode is enabled, you can use powerful patterns:
 
 ## 💾 Autosave
 
-Autosave is an **opt-in** feature not included in the default toolbar.
-
-### Enabling Autosave
-
-Add `'autosave'` to your toolbar:
-
-```javascript
-new NeikiEditor('#editor', {
-    toolbar: [
-        'bold', 'italic', 'underline', '|',
-        'autosave'
-    ]
-});
-```
+Autosave is accessible from the **More menu** (⋯) in the default toolbar.
 
 ### How It Works
 
-1. User clicks the **Autosave** toggle button in the toolbar
-2. Button becomes "active" (highlighted)
-3. Content is saved to `localStorage` every **5 seconds**
-4. On next page load, if autosave is still enabled, content is **restored automatically**
+1. User clicks **Autosave** in the More menu (⋯)
+2. A badge shows the autosave status (✓ when active, ✕ when inactive)
+3. Content is saved to `localStorage` on content changes
+4. The status bar shows "Autosaving..." / "Saved locally"
+5. On next page load, if autosave was enabled, content is **restored automatically**
 
 ### When Autosave is Disabled
 
@@ -258,9 +253,9 @@ The printed output includes only the content — no toolbar, status bar, or edit
 The status bar sits at the bottom of the editor and displays real-time information:
 
 | Position | Content |
-|----------|---------|
+|----------|--------|
 | **Left** | Word count and character count |
-| **Right** | Current block type (p, h1, h2, h3, etc.) |
+| **Right** | Autosave status (when enabled) and current block type (p, h1, h2, h3, etc.) |
 
 The status bar updates automatically as you type or move the cursor.
 
@@ -273,6 +268,8 @@ The status bar updates automatically as you type or move the cursor.
 ```javascript
 editor.getContent();                    // Get HTML string
 editor.setContent('<p>Hello</p>');      // Set HTML content
+editor.getText();                       // Get plain text content
+editor.isEmpty();                       // Check if editor is empty
 
 editor.getHTML();                       // Alias for getContent()
 editor.setHTML(html);                   // Alias for setContent()
@@ -286,9 +283,16 @@ editor.setJSON(json);                   // Set from JSON
 ```javascript
 editor.focus();                         // Focus the editor
 editor.blur();                          // Blur the editor
+editor.enable();                        // Enable editing
+editor.disable();                       // Disable editing (read-only)
 editor.destroy();                       // Remove editor, restore textarea
 editor.toggleFullscreen();              // Toggle fullscreen
 editor.toggleTheme();                   // Toggle light/dark
+editor.setTheme('dark');                // Set specific theme
+editor.triggerSave();                   // Trigger onSave callback
+editor.previewContent();                // Open preview modal
+editor.downloadContent();               // Download content as HTML file
+editor.clearAll();                      // Clear all content
 ```
 
 ### Command Execution
