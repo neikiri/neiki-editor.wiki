@@ -144,6 +144,38 @@ The dark theme applies the CSS class `neiki-dark` to the editor container. You c
 
 ---
 
+## 🌍 Localization (i18n)
+
+Neiki Editor supports multiple UI languages for all user-facing text.
+
+### Supported Languages
+
+| Code | Language |
+|------|----------|
+| `en` | English (default) |
+| `cs` | Czech |
+
+### Setting the Language
+
+```javascript
+new NeikiEditor('#editor', {
+    language: 'cs'  // Czech UI
+});
+```
+
+### What Gets Translated
+
+- All toolbar button tooltips
+- Modal dialog labels (Link, Image, Table, Find & Replace)
+- Status bar texts (word count, character count)
+- Autosave messages ("Autosaving...", "Saved locally")
+- System messages and confirmations
+
+> [!NOTE]
+> The `language` option must be set at initialization. Changing language at runtime requires re-initializing the editor.
+
+---
+
 ## 🔍 Find & Replace
 
 Open Find & Replace via the `findReplace` toolbar button. The bar appears at the top of the editor content area.
