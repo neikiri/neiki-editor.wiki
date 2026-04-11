@@ -28,6 +28,7 @@ const editor = new NeikiEditor('#editor', {
 | `spellcheck` | `boolean` | `true` | Enable browser spellcheck |
 | `readonly` | `boolean` | `false` | Make editor read-only (content is visible but not editable) |
 | `theme` | `string` | `'light'` | Initial theme — `'light'` or `'dark'` |
+| `language` | `string` | `'en'` | UI language — `'en'` (English) or `'cs'` (Czech) |
 | `toolbar` | `array` | *(see below)* | Array of toolbar button identifiers |
 | `onChange` | `function\|null` | `null` | Callback fired on every content change |
 | `onSave` | `function\|null` | `null` | Callback fired on save (Ctrl+S or More menu → Save) |
@@ -81,6 +82,22 @@ The chosen theme persists across page reloads via `localStorage`.
 
 > [!IMPORTANT]
 > If the user has previously toggled the theme, the persisted value overrides the `theme` config option. This ensures user preference is always respected.
+
+---
+
+### `language`
+
+Set the UI language for all toolbar tooltips, modal dialogs, status bar texts, and system messages.
+
+```javascript
+new NeikiEditor('#editor', {
+    language: 'cs'  // Czech UI
+});
+```
+
+Currently supported languages:
+- `'en'` — English (default)
+- `'cs'` — Czech
 
 ---
 
@@ -228,7 +245,7 @@ const editor = new NeikiEditor('#editor', {
         console.log('Save triggered');
     },
     onReady: function(editor) {
-        console.log('Neiki Editor v2.1.0 initialized');
+        console.log('Neiki Editor v2.2.0 initialized');
     }
 });
 ```
