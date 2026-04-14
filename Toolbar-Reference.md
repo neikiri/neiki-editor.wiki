@@ -182,6 +182,7 @@ The `moreMenu` toolbar item renders a **⋯** button pushed to the right edge of
 | **Clear all** | Clear all editor content (styled in red as a destructive action) |
 | **Toggle Theme** | Switch between Light ☀️ and Dark 🌙 theme |
 | **Fullscreen** | Toggle fullscreen editing mode |
+| **Help** | Show help modal with author, version, GitHub and documentation links |
 
 ### Theme Toggle
 
