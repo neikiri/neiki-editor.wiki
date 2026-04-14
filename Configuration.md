@@ -28,7 +28,7 @@ const editor = new NeikiEditor('#editor', {
 | `spellcheck` | `boolean` | `true` | Enable browser spellcheck |
 | `readonly` | `boolean` | `false` | Make editor read-only (content is visible but not editable) |
 | `theme` | `string` | `'light'` | Initial theme — `'light'` or `'dark'` |
-| `language` | `string` | `'en'` | UI language — `'en'` (English) or `'cs'` (Czech) |
+| `language` | `string` | `'en'` | UI language — `en`, `cs`, `zh`, `es`, `de`, `fr`, `pt`, `ja` |
 | `toolbar` | `array` | *(see below)* | Array of toolbar button identifiers |
 | `onChange` | `function\|null` | `null` | Callback fired on every content change |
 | `onSave` | `function\|null` | `null` | Callback fired on save (Ctrl+S or More menu → Save) |
@@ -95,9 +95,45 @@ new NeikiEditor('#editor', {
 });
 ```
 
-Currently supported languages:
+Built-in languages:
 - `'en'` — English (default)
 - `'cs'` — Czech
+- `'zh'` — Chinese
+- `'es'` — Spanish
+- `'de'` — German
+- `'fr'` — French
+- `'pt'` — Portuguese
+- `'ja'` — Japanese
+
+---
+
+### `translations`
+
+Pass custom translations directly in config. Keys you provide are merged with built-in ones — you only need to override what you want.
+
+```javascript
+new NeikiEditor('#editor', {
+    language: 'de',
+    translations: {
+        de: {
+            'toolbar.bold': 'Fett (Strg+B)',
+            'toolbar.italic': 'Kursiv (Strg+I)',
+            // English is used as fallback for missing keys
+        }
+    }
+});
+```
+
+You can also register translations globally using the static method:
+
+```javascript
+NeikiEditor.addTranslation('de', {
+    'toolbar.bold': 'Fett (Strg+B)',
+    'toolbar.italic': 'Kursiv (Strg+I)',
+});
+
+const editor = new NeikiEditor('#editor', { language: 'de' });
+```
 
 ---
 
@@ -245,7 +281,7 @@ const editor = new NeikiEditor('#editor', {
         console.log('Save triggered');
     },
     onReady: function(editor) {
-        console.log('Neiki Editor v2.3.0 initialized');
+        console.log('Neiki Editor v2.6.0 initialized');
     }
 });
 ```
