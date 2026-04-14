@@ -154,6 +154,12 @@ Neiki Editor supports multiple UI languages for all user-facing text.
 |------|----------|
 | `en` | English (default) |
 | `cs` | Czech |
+| `zh` | Chinese |
+| `es` | Spanish |
+| `de` | German |
+| `fr` | French |
+| `pt` | Portuguese |
+| `ja` | Japanese |
 
 ### Setting the Language
 
