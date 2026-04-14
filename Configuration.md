@@ -35,6 +35,7 @@ const editor = new NeikiEditor('#editor', {
 | `onFocus` | `function\|null` | `null` | Callback fired when editor gains focus |
 | `onBlur` | `function\|null` | `null` | Callback fired when editor loses focus |
 | `onReady` | `function\|null` | `null` | Callback fired once the editor is fully initialized |
+| `showHelp` | `boolean` | `true` | Show Help button in More menu (⋯) |
 
 ---
 
@@ -169,7 +170,7 @@ new NeikiEditor('#editor', {
 ]
 ```
 
-The `insertDropdown` item consolidates Link, Image, Table, Emoji, and Symbol into a single dropdown button. The `moreMenu` item provides Save, Preview, Download, Print, Autosave, Clear all, Toggle Theme, and Fullscreen in a dropdown pushed to the right edge of the toolbar.
+The `insertDropdown` item consolidates Link, Image, Table, Emoji, and Symbol into a single dropdown button. The `moreMenu` item provides Save, Preview, Download, Print, Autosave, Clear all, Toggle Theme, Fullscreen, and Help in a dropdown pushed to the right edge of the toolbar.
 
 > [!NOTE]
 > You can still use standalone toolbar items like `link`, `image`, `table`, `emoji`, `specialChars`, `fullscreen`, `themeToggle`, `autosave`, `print` directly in the toolbar array if you prefer individual buttons.
@@ -252,6 +253,18 @@ new NeikiEditor('#editor', {
 
 ---
 
+### `showHelp`
+
+Controls whether the **Help** button appears in the More menu (⋯). When clicked, it opens a modal with logo, author, version, and links to GitHub and documentation.
+
+```javascript
+new NeikiEditor('#editor', {
+    showHelp: false  // hide Help from More menu
+});
+```
+
+---
+
 ## 🏗️ Full Configuration Example
 
 ```javascript
@@ -281,8 +294,9 @@ const editor = new NeikiEditor('#editor', {
         console.log('Save triggered');
     },
     onReady: function(editor) {
-        console.log('Neiki Editor v2.6.1 initialized');
-    }
+        console.log('Neiki Editor v2.7.0 initialized');
+    },
+    showHelp: true
 });
 ```
 
