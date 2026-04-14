@@ -8,11 +8,17 @@ Get Neiki Editor up and running in your project in under 2 minutes.
 
 ### Option 1: CDN (Recommended)
 
-The fastest way to get started — no downloads, no build tools.
+Just one file — CSS is embedded automatically:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.3.0/dist/neiki-editor.css">
-<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.3.0/dist/neiki-editor.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.6.0/dist/neiki-editor.min.js"></script>
+```
+
+Or if you prefer loading CSS separately:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.6.0/dist/neiki-editor.css">
+<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.6.0/dist/neiki-editor.js"></script>
 ```
 
 > [!TIP]
@@ -20,9 +26,13 @@ The fastest way to get started — no downloads, no build tools.
 
 ### Option 2: Self-Hosted
 
-Download `neiki-editor.js` and `neiki-editor.css` from the `dist/` folder and host them yourself:
+Download `neiki-editor.min.js` (includes CSS) or `neiki-editor.js` + `neiki-editor.css` separately from the `dist/` folder:
 
 ```html
+<!-- Single file (recommended) -->
+<script src="/assets/neiki-editor.min.js"></script>
+
+<!-- Or separate files -->
 <link rel="stylesheet" href="/assets/neiki-editor.css">
 <script src="/assets/neiki-editor.js"></script>
 ```
@@ -76,8 +86,7 @@ Here's a full working HTML page:
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neiki Editor Demo</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.3.0/dist/neiki-editor.css">
-    <script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.3.0/dist/neiki-editor.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.6.0/dist/neiki-editor.min.js"></script>
 </head>
 <body>
     <h1>My Editor</h1>
