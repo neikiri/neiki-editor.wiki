@@ -49,8 +49,8 @@ Dropdowns, widgets and pickers for styling text.
 | `heading` | Select | Paragraph, H1, H2, H3, H4, H5, H6. Always defaults to Paragraph — never shows empty. |
 | `fontSize` | Widget | Font size widget with **[−]** / **[+]** buttons, text input, and dropdown of presets: 8, 9, 10, 11, 12, 14, 18, 24, 30, 36, 48, 60, 72, 96 |
 | `fontFamily` | Select | Sans Serif (Arial), Serif (Georgia), Monospace (Consolas), Cursive (Comic Sans MS) |
-| `foreColor` | Color Picker | Text color — includes palette + reset button |
-| `backColor` | Color Picker | Background highlight color — includes palette + reset button |
+| `foreColor` | Color Picker | Text color — palette, native color input, hex code input |
+| `backColor` | Color Picker | Background color — palette, native color input, hex code input |
 
 ### Font Size Widget
 
@@ -68,10 +68,14 @@ The `fontSize` toolbar item renders a custom widget instead of a simple dropdown
 
 The color picker provides:
 - **A grid of preset colors** covering standard web colors
-- **A "Reset" option** to remove the applied color and return to default
+- **A "Reset" swatch** to remove the applied color and return to default
+- **Native color input** — opens the browser's built-in color picker for precise selection
+- **Hex code input** — type any `#rrggbb` value and press Enter or click Apply
+
+The native color input and hex input are synced — changing one updates the other.
 
 > [!TIP]
-> Click outside the color picker or select a color to close it. The picker is positioned relative to the toolbar button.
+> Click outside the color picker or select a color to close it. On mobile, the picker automatically adjusts its alignment to stay within the viewport.
 
 ---
 
