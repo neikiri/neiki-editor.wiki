@@ -6,40 +6,65 @@ Get Neiki Editor up and running in your project in under 2 minutes.
 
 ## 📦 Installation
 
-### Option 1: CDN (Recommended)
+### CDN (Recommended)
 
-Just one file — CSS is embedded automatically:
+Add this single line — CSS is included automatically, always the **latest version**:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.6.1/dist/neiki-editor.min.js"></script>
+<script src="https://cdn.neiki.eu/neiki-editor/neiki-editor.min.js"></script>
 ```
 
-Or if you prefer loading CSS separately:
+<details>
+<summary><b>📋 More installation options</b> (pinned version, separate CSS/JS, jsDelivr, self-hosted, PHP)</summary>
+<br>
+
+#### Pin a specific version
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.6.1/dist/neiki-editor.css">
-<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.6.1/dist/neiki-editor.js"></script>
+<script src="https://cdn.neiki.eu/neiki-editor/2.7.0/neiki-editor.min.js"></script>
 ```
 
-> [!TIP]
-> Using jsDelivr CDN gives you automatic global CDN caching and high availability.
-
-### Option 2: Self-Hosted
-
-Download `neiki-editor.min.js` (includes CSS) or `neiki-editor.js` + `neiki-editor.css` separately from the `dist/` folder:
+#### Load CSS and JS separately
 
 ```html
-<!-- Single file (recommended) -->
-<script src="/assets/neiki-editor.min.js"></script>
+<!-- Latest -->
+<link rel="stylesheet" href="https://cdn.neiki.eu/neiki-editor/neiki-editor.css">
+<script src="https://cdn.neiki.eu/neiki-editor/neiki-editor.js"></script>
+
+<!-- Or pinned -->
+<link rel="stylesheet" href="https://cdn.neiki.eu/neiki-editor/2.7.0/neiki-editor.css">
+<script src="https://cdn.neiki.eu/neiki-editor/2.7.0/neiki-editor.js"></script>
+```
+
+#### Alternative CDN — jsDelivr
+
+```html
+<!-- Latest -->
+<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@latest/dist/neiki-editor.min.js"></script>
+
+<!-- Pinned -->
+<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.7.0/dist/neiki-editor.min.js"></script>
+
+<!-- Separate files (latest) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@latest/dist/neiki-editor.css">
+<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@latest/dist/neiki-editor.js"></script>
+
+<!-- Separate files (pinned) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.7.0/dist/neiki-editor.css">
+<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.7.0/dist/neiki-editor.js"></script>
+```
+
+#### Self-hosted
+
+```html
+<script src="path/to/neiki-editor.min.js"></script>
 
 <!-- Or separate files -->
-<link rel="stylesheet" href="/assets/neiki-editor.css">
-<script src="/assets/neiki-editor.js"></script>
+<link rel="stylesheet" href="path/to/neiki-editor.css">
+<script src="path/to/neiki-editor.js"></script>
 ```
 
-### Option 3: PHP Helper
-
-If you're using PHP, the included helper class makes integration even easier:
+#### PHP Helper
 
 ```php
 <?php require_once 'php/neiki-editor.php'; ?>
@@ -50,6 +75,8 @@ If you're using PHP, the included helper class makes integration even easier:
 
 > [!NOTE]
 > The PHP helper outputs both CSS and JS tags automatically and prevents duplicate includes. See the **[Integration Guide](Integration-Guide)** for full details.
+
+</details>
 
 ---
 
@@ -86,7 +113,7 @@ Here's a full working HTML page:
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neiki Editor Demo</title>
-    <script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.6.1/dist/neiki-editor.min.js"></script>
+    <script src="https://cdn.neiki.eu/neiki-editor/neiki-editor.min.js"></script>
 </head>
 <body>
     <h1>My Editor</h1>
