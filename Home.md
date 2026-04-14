@@ -5,7 +5,7 @@
 **Lightweight WYSIWYG Rich Text Editor**
 *Zero dependencies · 30+ tools · Light & Dark themes*
 
-[![Version](https://img.shields.io/badge/Version-2.3.0-2563EB?style=for-the-badge&logo=semantic-release&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor)
+[![Version](https://img.shields.io/badge/Version-2.6.0-2563EB?style=for-the-badge&logo=semantic-release&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor)
 [![License](https://img.shields.io/badge/License-MIT-2563EB?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor/blob/main/LICENSE)
 
 </div>
@@ -38,8 +38,7 @@ Welcome to the official **Neiki Editor** documentation wiki! Here you'll find ev
 
 ```html
 <!-- 1. Include assets -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.3.0/dist/neiki-editor.css">
-<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.3.0/dist/neiki-editor.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@2.6.0/dist/neiki-editor.min.js"></script>
 
 <!-- 2. Create a textarea -->
 <textarea id="editor"></textarea>
@@ -140,8 +139,10 @@ Welcome to the official **Neiki Editor** documentation wiki! Here you'll find ev
 ```
 neiki-editor/
 ├── dist/
-│   ├── neiki-editor.js       # Editor core
-│   └── neiki-editor.css      # Editor styles
+│   ├── neiki-editor.min.js   # Minified editor + embedded CSS (recommended)
+│   ├── neiki-editor.min.css  # Minified styles
+│   ├── neiki-editor.js       # Editor core (unminified)
+│   └── neiki-editor.css      # Editor styles (unminified)
 ├── demo/
 │   └── index.html            # Interactive demo page
 │   └── logo.png              # Demo logo
