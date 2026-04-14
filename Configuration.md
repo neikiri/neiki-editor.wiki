@@ -281,7 +281,7 @@ const editor = new NeikiEditor('#editor', {
         console.log('Save triggered');
     },
     onReady: function(editor) {
-        console.log('Neiki Editor v2.6.0 initialized');
+        console.log('Neiki Editor v2.6.1 initialized');
     }
 });
 ```
