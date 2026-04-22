@@ -204,16 +204,15 @@ When enabled, autosave stores content to `localStorage`. Content is restored on 
 
 In addition to the main toolbar, a **floating toolbar** appears when you select text in the editor. It provides quick access to:
 
-- **Bold**
-- **Italic**
-- **Underline**
-- **Strikethrough**
-- **Insert Link**
+| Position | Buttons | Description |
+|----------|---------|-------------|
+| **Left** | ▲ ▼ | Move current block up / down |
+| **Right** | **B** *I* <u>U</u> ~~S~~ 🔗 | Bold, Italic, Underline, Strikethrough, Insert Link |
 
-The floating toolbar follows the selection and disappears when the selection is cleared.
+The move buttons and formatting buttons are separated by a visual divider. The floating toolbar follows the selection and disappears when the selection is cleared.
 
 > [!NOTE]
-> The floating toolbar is always enabled and cannot be customized through config. It provides the most commonly used formatting options for quick access.
+> The floating toolbar is always enabled and cannot be customized through config. It provides the most commonly used formatting options for quick access, plus block reordering.
 
 ---
 
