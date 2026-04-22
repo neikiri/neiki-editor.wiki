@@ -5,7 +5,7 @@
 **Lightweight WYSIWYG Rich Text Editor**
 *Zero dependencies · 30+ tools · Light & Dark themes*
 
-[![Version](https://img.shields.io/badge/Version-2.7.0-2563EB?style=for-the-badge&logo=semantic-release&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor)
+[![Version](https://img.shields.io/badge/Version-2.8.0-2563EB?style=for-the-badge&logo=semantic-release&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor)
 [![License](https://img.shields.io/badge/License-MIT-2563EB?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor/blob/main/LICENSE)
 
 </div>
@@ -70,8 +70,9 @@ Welcome to the official **Neiki Editor** documentation wiki! Here you'll find ev
 <td width="50%">
 
 ### 📊 Advanced Content
-- Table creation with context menu
-- Image upload (URL, file, drag & drop)
+- Table creation with context menu & column resize
+- Image upload (URL, file, drag & drop) with resize handles
+- Block drag & drop reordering with grip handles
 - Emoji & special characters pickers
 - Blockquotes, horizontal rules, lists
 
@@ -83,7 +84,7 @@ Welcome to the official **Neiki Editor** documentation wiki! Here you'll find ev
 ### 🎨 Themes & UI
 - Light & Dark themes with toggle
 - Localization (English, Czech)
-- Floating toolbar on text selection
+- Floating toolbar on text selection (with move block buttons)
 - Fullscreen editing mode
 - Status bar (word count, block type)
 
