@@ -31,6 +31,17 @@ Right-click on any table cell to access a context menu with these options:
 > [!TIP]
 > To select multiple cells for merging, click the first cell, then hold `Shift` and click the last cell in the same row. Then right-click to access "Merge Cells".
 
+### Column Resize
+
+Hover near the border between two columns — a **vertical drag handle** appears. Drag it horizontally to resize adjacent columns:
+
+1. The table switches to `table-layout: fixed` during resize
+2. All cells in the affected columns are resized proportionally
+3. Minimum column width is 40px to prevent collapse
+
+> [!TIP]
+> Column resize works on both `<td>` and `<th>` cells. The handle appears when the cursor is within 6px of a column border.
+
 ### Table Styling
 
 Tables are rendered with default styling provided by `neiki-editor.css`:
@@ -82,6 +93,18 @@ Drag an image file directly into the editor content area. The editor automatical
 
 > [!NOTE]
 > Drag & drop works with single image files. Multiple files dropped at once will each be inserted sequentially.
+
+### 4. Resize Images
+
+Click any image in the editor to select it. **Resize handles** appear on all four corners (NW, NE, SW, SE). Drag any handle to resize:
+
+- Aspect ratio is **always maintained** during resize
+- A live **size label** (e.g. `640 × 480`) appears below the image
+- Minimum size is 30px wide to prevent accidental collapse
+- Click outside the image to deselect and hide handles
+
+> [!NOTE]
+> The resize wrapper is automatically cleaned up when calling `getContent()`, `getHTML()`, or `getJSON()` — only the `<img>` element with its inline `width` and `height` styles is included in the output.
 
 ---
 
@@ -253,11 +276,12 @@ A context-sensitive toolbar that appears when text is selected.
 
 ### Included Actions
 
-- **Bold**
-- **Italic**
-- **Underline**
-- **Strikethrough**
-- **Insert Link**
+| Position | Buttons | Description |
+|----------|---------|-------------|
+| **Left** | ▲ ▼ | Move current block up / down |
+| **Right** | **B** *I* <u>U</u> ~~S~~ 🔗 | Bold, Italic, Underline, Strikethrough, Insert Link |
+
+The move block buttons and formatting buttons are separated by a visual divider.
 
 ### Behavior
 
@@ -265,9 +289,35 @@ A context-sensitive toolbar that appears when text is selected.
 - Follows the selection position
 - Disappears when selection is cleared or the user clicks away
 - Works alongside the main toolbar (both can be used)
+- **Move Up / Down** reorders the top-level content block containing the selection
 
 > [!NOTE]
 > The floating toolbar is always enabled and cannot be disabled or customized through configuration.
+
+---
+
+## 🔀 Block Drag & Drop Reordering
+
+Hover over any content block to reveal a **grip handle** (⠿) on the left side. Drag to reorder blocks.
+
+### How It Works
+
+1. Move the cursor near any top-level block (paragraph, heading, table, image, list, blockquote, etc.)
+2. A **grip icon** (⠿) appears on the left margin
+3. Click and drag the grip to move the block
+4. A **ghost preview** follows the cursor, and a **dashed placeholder** shows the drop position
+5. Release to drop the block at the new position
+
+### Features
+
+- Works with all top-level content blocks
+- Ghost preview shows the block being dragged
+- Drop placeholder with dashed border indicates target position
+- Undo/Redo support — block moves are recorded in history
+- `onChange` callback fires after each move
+
+> [!TIP]
+> You can also use the **Move Up / Move Down** buttons in the floating toolbar for keyboard-friendly block reordering without dragging.
 
 ---
 
