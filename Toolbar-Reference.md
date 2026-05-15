@@ -1,6 +1,6 @@
 # 🔧 Toolbar Reference
 
-Complete reference for all toolbar buttons available in Neiki Editor. Use the `toolbar` array in your config to pick and arrange buttons.
+Complete reference for all toolbar buttons available in Neiki's Editor. Use the `toolbar` array in your config to pick and arrange buttons.
 
 ---
 
