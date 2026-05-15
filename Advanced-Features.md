@@ -1,6 +1,6 @@
 # 🧩 Advanced Features
 
-Deep dive into Neiki Editor's advanced capabilities — tables, images, themes, find & replace, autosave, and more.
+Deep dive into Neiki's Editor's advanced capabilities — tables, images, themes, find & replace, autosave, and more.
 
 ---
 
@@ -55,7 +55,7 @@ Tables are rendered with default styling provided by `neiki-editor.css`:
 
 ## 🖼️ Images
 
-Neiki Editor supports three ways to insert images:
+Neiki's Editor supports five ways to insert images:
 
 ### 1. URL Input
 
@@ -65,36 +65,56 @@ Click the **Image** toolbar button, paste a URL, and the image is inserted as a 
 <img src="https://example.com/photo.jpg" alt="Description">
 ```
 
-### 2. File Upload
+### 2. File Upload (Single or Multiple)
 
-The image dialog includes a file picker. Selected images are:
+The image dialog includes a file picker that supports **multiple file selection**. Select one or more images and they will all be inserted into the editor.
 
-1. Read via `FileReader` API
-2. Converted to **base64** data URI
-3. Embedded directly in the HTML content
+**Without `imageUploadHandler`:**
+- Images are read via `FileReader` API and converted to **base64** data URIs
+- Each selected image is embedded directly in the HTML content
 
-```html
-<img src="data:image/png;base64,iVBORw0KGgo..." alt="">
+**With `imageUploadHandler`:**
+- Each file is passed to your async handler which uploads it to a server/CDN
+- The returned URL is inserted as a standard `<img src="...">` tag
+- This keeps HTML content lightweight and enables browser caching
+
+```javascript
+new NeikiEditor('#editor', {
+    imageUploadHandler: async (file) => {
+        const formData = new FormData();
+        formData.append('image', file);
+        const res = await fetch('/api/upload', { method: 'POST', body: formData });
+        const data = await res.json();
+        return data.url;
+    }
+});
 ```
 
+> [!TIP]
+> Using `imageUploadHandler` is strongly recommended for production. It avoids bloated base64 content and allows browsers to cache large images efficiently.
+
 > [!CAUTION]
-> Base64-encoded images increase the HTML content size significantly. For production use with large images, consider:
-> - Uploading images to your server/CDN via the `onChange` callback
-> - Replacing base64 images with server URLs before saving
-> - Setting file size limits in your backend
+> Without `imageUploadHandler`, base64-encoded images increase the HTML content size significantly. For production use with large images, consider setting up the upload handler or using your own server-side processing.
 
 ### 3. Drag & Drop
 
-Drag an image file directly into the editor content area. The editor automatically:
+Drag one or more image files directly into the editor content area. The editor automatically:
 
 1. Detects the drop event
-2. Reads the file as base64
-3. Inserts it at the exact drop position
+2. Uploads via `imageUploadHandler` (if configured) or reads as base64
+3. Inserts each image at the drop position
 
 > [!NOTE]
-> Drag & drop works with single image files. Multiple files dropped at once will each be inserted sequentially.
+> Multiple files dropped at once will each be inserted sequentially.
 
-### 4. Resize Images
+### 4. Clipboard Paste
+
+Copy an image to your clipboard (e.g. screenshot, right-click → Copy Image) and paste it directly into the editor with **Ctrl+V**.
+
+- If `imageUploadHandler` is configured, the image is uploaded and inserted as a URL
+- Otherwise, the image is embedded as base64
+
+### 5. Resize Images
 
 Click any image in the editor to select it. **Resize handles** appear on all four corners (NW, NE, SW, SE). Drag any handle to resize:
 
@@ -169,7 +189,7 @@ The dark theme applies the CSS class `neiki-dark` to the editor container. You c
 
 ## 🌍 Localization (i18n)
 
-Neiki Editor supports multiple UI languages for all user-facing text.
+Neiki's Editor supports multiple UI languages for all user-facing text.
 
 ### Supported Languages
 
