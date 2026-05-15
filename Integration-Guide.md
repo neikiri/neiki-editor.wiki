@@ -1,6 +1,6 @@
 # 🔗 Integration Guide
 
-Learn how to integrate Neiki Editor into your existing projects — PHP, Vue.js, React, or plain AJAX.
+Learn how to integrate Neiki's Editor into your existing projects — PHP, Vue.js, React, or plain AJAX.
 
 ---
 
@@ -8,7 +8,7 @@ Learn how to integrate Neiki Editor into your existing projects — PHP, Vue.js,
 
 ### Using the PHP Helper (Recommended)
 
-Neiki Editor ships with a PHP helper class in `php/neiki-editor.php` that handles asset loading, rendering, and HTML sanitization.
+Neiki's Editor ships with a PHP helper class in `php/neiki-editor.php` that handles asset loading, rendering, and HTML sanitization.
 
 > [!TIP]
 > The PHP helper is the easiest way to integrate the editor into any PHP project — CMS, blog, admin panel, or custom application.
