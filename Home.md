@@ -1,11 +1,11 @@
 <div align="center">
 
-# 🖊️ Neiki Editor Wiki
+# 🖊️ Neiki's Editor Wiki
 
 **Lightweight WYSIWYG Rich Text Editor**
 *Zero dependencies · 30+ tools · Light & Dark themes*
 
-[![Version](https://img.shields.io/badge/Version-2.8.0-2563EB?style=for-the-badge&logo=semantic-release&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor)
+[![Version](https://img.shields.io/badge/Version-2.9.0-2563EB?style=for-the-badge&logo=semantic-release&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor)
 [![License](https://img.shields.io/badge/License-MIT-2563EB?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor/blob/main/LICENSE)
 
 </div>
@@ -14,10 +14,10 @@
 
 ## 👋 Welcome
 
-Welcome to the official **Neiki Editor** documentation wiki! Here you'll find everything you need to install, configure, extend, and integrate the editor into your projects.
+Welcome to the official **Neiki's Editor** documentation wiki! Here you'll find everything you need to install, configure, extend, and integrate the editor into your projects.
 
 > [!TIP]
-> New to Neiki Editor? Start with the **[Getting Started](Getting-Started)** guide — you'll have a working editor in under 2 minutes.
+> New to Neiki's Editor? Start with the **[Getting Started](Getting-Started)** guide — you'll have a working editor in under 2 minutes.
 
 ---
 
@@ -131,7 +131,7 @@ Welcome to the official **Neiki Editor** documentation wiki! Here you'll find ev
 | Opera | ✅ Latest |
 
 > [!IMPORTANT]
-> Neiki Editor relies on `contentEditable` and `document.execCommand`, which are supported in all modern browsers. Internet Explorer is **not** supported.
+> Neiki's Editor relies on `contentEditable` and `document.execCommand`, which are supported in all modern browsers. Internet Explorer is **not** supported.
 
 ---
 
@@ -163,7 +163,7 @@ neiki-editor/
 
 ## 📄 License
 
-Neiki Editor is released under the **MIT License**. See [LICENSE](https://github.com/neikiri/neiki-editor/blob/main/LICENSE) for details.
+Neiki's Editor is released under the **MIT License**. See [LICENSE](https://github.com/neikiri/neiki-editor/blob/main/LICENSE) for details.
 
 ---
 
