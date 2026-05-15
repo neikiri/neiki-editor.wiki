@@ -1,6 +1,6 @@
 # ⚙️ Configuration
 
-Neiki Editor is fully configurable. Pass an options object as the second argument to customize behavior, appearance, and toolbar layout.
+Neiki's Editor is fully configurable. Pass an options object as the second argument to customize behavior, appearance, and toolbar layout.
 
 ---
 
@@ -36,6 +36,7 @@ const editor = new NeikiEditor('#editor', {
 | `onBlur` | `function\|null` | `null` | Callback fired when editor loses focus |
 | `onReady` | `function\|null` | `null` | Callback fired once the editor is fully initialized |
 | `showHelp` | `boolean` | `true` | Show Help button in More menu (⋯) |
+| `imageUploadHandler` | `function\|null` | `null` | Async callback `(file) => Promise<url>` for uploading images to a server/CDN instead of base64 |
 
 ---
 
@@ -135,6 +136,43 @@ NeikiEditor.addTranslation('de', {
 
 const editor = new NeikiEditor('#editor', { language: 'de' });
 ```
+
+---
+
+### `imageUploadHandler`
+
+An async function that receives a `File` object and returns a `Promise<string>` resolving to the image URL. When provided, **all image insertions** (file upload dialog, drag & drop, clipboard paste) use this handler instead of embedding base64 data.
+
+```javascript
+new NeikiEditor('#editor', {
+    imageUploadHandler: async (file) => {
+        const formData = new FormData();
+        formData.append('image', file);
+
+        const response = await fetch('/api/upload', {
+            method: 'POST',
+            body: formData
+        });
+
+        const data = await response.json();
+        return data.url; // e.g. 'https://cdn.example.com/images/photo.jpg'
+    }
+});
+```
+
+When `imageUploadHandler` is set:
+- The image dialog accepts **multiple files** — each file is uploaded sequentially via the handler
+- **Drag & drop** images are uploaded via the handler instead of being converted to base64
+- **Clipboard paste** images are uploaded via the handler
+- The dialog hint text changes to "Will be uploaded via handler"
+
+When `imageUploadHandler` is `null` (default):
+- Single file uploads are converted to base64 (existing behavior)
+- Multiple file uploads are each converted to base64 and inserted sequentially
+- Clipboard pasted images are converted to base64
+
+> [!TIP]
+> Using `imageUploadHandler` is strongly recommended for production. It keeps the HTML content lightweight and allows browsers to cache images efficiently.
 
 ---
 
@@ -294,9 +332,10 @@ const editor = new NeikiEditor('#editor', {
         console.log('Save triggered');
     },
     onReady: function(editor) {
-        console.log('Neiki Editor v2.8.0 initialized');
+        console.log('Neiki's Editor v2.9.0 initialized');
     },
-    showHelp: true
+    showHelp: true,
+    imageUploadHandler: null // set to async (file) => url for server uploads
 });
 ```
 
