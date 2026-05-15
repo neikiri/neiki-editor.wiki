@@ -1,4 +1,4 @@
-### 🖊️ Neiki Editor
+### 🖊️ Neiki's Editor
 
 **[🏠 Home](Home)**
 
@@ -22,4 +22,4 @@
 
 ---
 
-<sub>v2.8.0 · [MIT License](https://github.com/neikiri/neiki-editor/blob/main/LICENSE)</sub>
+<sub>v2.9.0 · [MIT License](https://github.com/neikiri/neiki-editor/blob/main/LICENSE)</sub>
