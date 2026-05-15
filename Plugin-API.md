@@ -1,6 +1,6 @@
 # 🔌 Plugin API
 
-Extend Neiki Editor with custom functionality using the Plugin API. Plugins can add toolbar buttons, hook into initialization, and interact with the editor programmatically.
+Extend Neiki's Editor with custom functionality using the Plugin API. Plugins can add toolbar buttons, hook into initialization, and interact with the editor programmatically.
 
 ---
 
