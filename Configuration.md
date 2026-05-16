@@ -23,7 +23,7 @@ const editor = new NeikiEditor('#editor', {
 |--------|------|---------|-------------|
 | `placeholder` | `string` | `'Start typing...'` | Placeholder text shown when editor is empty |
 | `minHeight` | `number` | `300` | Minimum editor height in pixels |
-| `maxHeight` | `number\|null` | `null` | Maximum height in pixels (enables scroll when exceeded) |
+| `maxHeight` | `number\|null` | `null` | Maximum height in pixels (enables scroll when exceeded). When `null`, the toolbar uses `position: sticky` to stay visible while scrolling. |
 | `autofocus` | `boolean` | `false` | Automatically focus the editor on initialization |
 | `spellcheck` | `boolean` | `true` | Enable browser spellcheck |
 | `readonly` | `boolean` | `false` | Make editor read-only (content is visible but not editable) |
@@ -66,7 +66,7 @@ new NeikiEditor('#editor', {
 ```
 
 > [!TIP]
-> Set `maxHeight: null` (default) for an editor that grows with its content without a scroll limit.
+> Set `maxHeight: null` (default) for an editor that grows with its content without a scroll limit. In this mode, the toolbar uses `position: sticky` to remain visible at the top of the viewport while scrolling long content.
 
 ---
 
@@ -332,7 +332,7 @@ const editor = new NeikiEditor('#editor', {
         console.log('Save triggered');
     },
     onReady: function(editor) {
-        console.log('Neiki's Editor v2.9.1 initialized');
+        console.log('Neiki's Editor v2.9.2 initialized');
     },
     showHelp: true,
     imageUploadHandler: null // set to async (file) => url for server uploads
