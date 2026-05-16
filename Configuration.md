@@ -332,7 +332,7 @@ const editor = new NeikiEditor('#editor', {
         console.log('Save triggered');
     },
     onReady: function(editor) {
-        console.log('Neiki's Editor v2.9.2 initialized');
+        console.log("Neiki's Editor v2.9.2 initialized");
     },
     showHelp: true,
     imageUploadHandler: null // set to async (file) => url for server uploads
