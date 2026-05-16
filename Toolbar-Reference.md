@@ -125,10 +125,15 @@ When inserting a link, the modal provides:
 
 The image modal offers two ways to add images:
 - **URL input** — paste any image URL
-- **File upload** — converts to base64 and embeds in content
+- **File upload** — converts to base64 and embeds in content (or uploads via `imageUploadHandler` if configured)
+
+After insertion, click any image to select it. An **image toolbar** appears above the image with:
+- **Drag handle** (⠿) — drag to reposition the image within the editor
+- **Replace** — swap the image via a file picker
+- **Delete** — remove the image
 
 > [!IMPORTANT]
-> Uploaded images are embedded as **base64 data URIs** directly in the HTML content. For large images, consider hosting them on a server and using the URL option instead.
+> Uploaded images are embedded as **base64 data URIs** directly in the HTML content unless `imageUploadHandler` is configured. For large images, consider hosting them on a server and using the URL option or the upload handler instead.
 
 ### Emoji & Special Characters
 
