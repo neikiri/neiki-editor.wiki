@@ -126,6 +126,21 @@ Click any image in the editor to select it. **Resize handles** appear on all fou
 > [!NOTE]
 > The resize wrapper is automatically cleaned up when calling `getContent()`, `getHTML()`, or `getJSON()` — only the `<img>` element with its inline `width` and `height` styles is included in the output.
 
+### 6. Image Toolbar
+
+When an image is selected, a contextual toolbar appears above it with image-specific actions:
+
+| Button | Description |
+|--------|-------------|
+| **Drag handle** (⠿) | Click and drag to reposition the image to a different location in the editor |
+| **Replace** | Open a file picker to swap the current image (supports `imageUploadHandler` or base64) |
+| **Delete** | Remove the selected image from the editor |
+
+The floating text-formatting toolbar is automatically hidden when an image is selected, so only relevant image actions are shown.
+
+> [!TIP]
+> To move an image, click it to select, then use the grip handle in the image toolbar to drag it to a new position. The image will be placed as a new block at the drop location.
+
 ---
 
 ## 🎨 Themes
@@ -310,6 +325,7 @@ The move block buttons and formatting buttons are separated by a visual divider.
 - Disappears when selection is cleared or the user clicks away
 - Works alongside the main toolbar (both can be used)
 - **Move Up / Down** reorders the top-level content block containing the selection
+- When an image is selected, the floating toolbar is replaced by an **image-specific toolbar** with relevant actions
 
 > [!NOTE]
 > The floating toolbar is always enabled and cannot be disabled or customized through configuration.
