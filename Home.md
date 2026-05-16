@@ -38,7 +38,7 @@ Welcome to the official **Neiki's Editor** documentation wiki! Here you'll find 
 
 ```html
 <!-- 1. Include assets (always latest version) -->
-<script src="https://cdn.neiki.eu/neiki-editor/neiki-editor.min.js"></script>
+<script src="https://cdn.neikiri.dev/neiki-editor/neiki-editor.min.js"></script>
 
 <!-- 2. Create a textarea -->
 <textarea id="editor"></textarea>
