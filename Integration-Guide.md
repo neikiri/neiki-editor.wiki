@@ -84,7 +84,7 @@ If you prefer not to use the helper class:
 
 ```php
 <head>
-    <script src="https://cdn.neiki.eu/neiki-editor/neiki-editor.min.js"></script>
+    <script src="https://cdn.neikiri.dev/neiki-editor/neiki-editor.min.js"></script>
 </head>
 
 <body>
@@ -322,7 +322,7 @@ function ArticleForm() {
 @push('styles')
 @endpush
 @push('scripts')
-<script src="https://cdn.neiki.eu/neiki-editor/neiki-editor.min.js"></script>
+<script src="https://cdn.neikiri.dev/neiki-editor/neiki-editor.min.js"></script>
 @endpush
 @endonce
 
