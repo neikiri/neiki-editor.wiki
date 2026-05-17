@@ -5,8 +5,8 @@
 **Lightweight WYSIWYG Rich Text Editor**
 *Zero dependencies · 30+ tools · Light & Dark themes*
 
-[![Version](https://img.shields.io/badge/Version-2.9.2-2563EB?style=for-the-badge&logo=semantic-release&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor)
-[![License](https://img.shields.io/badge/License-MIT-2563EB?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor/blob/main/LICENSE)
+[![Version](https://img.shields.io/badge/Version-2.9.4-2563EB?style=for-the-badge&logo=semantic-release&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor)
+[![License](https://img.shields.io/badge/License-AGPLv3-2563EB?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor/blob/main/LICENSE)
 
 </div>
 
@@ -163,7 +163,7 @@ neiki-editor/
 
 ## 📄 License
 
-Neiki's Editor is released under the **MIT License**. See [LICENSE](https://github.com/neikiri/neiki-editor/blob/main/LICENSE) for details.
+Neiki's Editor is released under the **GNU AGPLv3 License**. See [LICENSE](https://github.com/neikiri/neiki-editor/blob/main/LICENSE) for details.
 
 ---
 
