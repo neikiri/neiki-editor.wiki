@@ -203,6 +203,8 @@ The theme toggle in the More menu switches between Light and Dark themes. The se
 
 When enabled, autosave stores content to `localStorage`. Content is restored on page reload **only** if autosave was active. The status bar shows the autosave state.
 
+Autosave storage is scoped by page URL and editor identity by default. Use the `autosaveKey` option when your app needs a custom draft scope.
+
 ---
 
 ## 📝 Floating Toolbar
