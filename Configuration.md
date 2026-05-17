@@ -29,6 +29,7 @@ const editor = new NeikiEditor('#editor', {
 | `readonly` | `boolean` | `false` | Make editor read-only (content is visible but not editable) |
 | `theme` | `string` | `'light'` | Initial theme — `'light'` or `'dark'` |
 | `language` | `string` | `'en'` | UI language — `en`, `cs`, `zh`, `es`, `de`, `fr`, `pt`, `ja` |
+| `autosaveKey` | `string\|null` | `null` | Custom `localStorage` scope for autosave content and enabled state |
 | `toolbar` | `array` | *(see below)* | Array of toolbar button identifiers |
 | `onChange` | `function\|null` | `null` | Callback fired on every content change |
 | `onSave` | `function\|null` | `null` | Callback fired on save (Ctrl+S or More menu → Save) |
@@ -136,6 +137,22 @@ NeikiEditor.addTranslation('de', {
 
 const editor = new NeikiEditor('#editor', { language: 'de' });
 ```
+
+---
+
+### `autosaveKey`
+
+Autosave uses `localStorage` keys scoped by the current page URL and the editor element identity by default. This prevents multiple editors on the same origin from overwriting each other's local drafts.
+
+Use `autosaveKey` when your app edits different records under the same URL or when you need a custom stable scope:
+
+```javascript
+new NeikiEditor('#editor', {
+    autosaveKey: 'article-42'
+});
+```
+
+You can also set the same value in markup with `data-neiki-autosave-key`.
 
 ---
 
@@ -332,7 +349,7 @@ const editor = new NeikiEditor('#editor', {
         console.log('Save triggered');
     },
     onReady: function(editor) {
-        console.log("Neiki's Editor v2.9.2 initialized");
+        console.log("Neiki's Editor v2.9.4 initialized");
     },
     showHelp: true,
     imageUploadHandler: null // set to async (file) => url for server uploads
