@@ -5,7 +5,7 @@
 **Lightweight WYSIWYG Rich Text Editor**
 *Zero dependencies · 30+ tools · Light & Dark themes*
 
-[![Version](https://img.shields.io/badge/Version-2.9.4-2563EB?style=for-the-badge&logo=semantic-release&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor)
+[![Version](https://img.shields.io/badge/Version-2.9.5-2563EB?style=for-the-badge&logo=semantic-release&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor)
 [![License](https://img.shields.io/badge/License-AGPLv3-2563EB?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor/blob/main/LICENSE)
 
 </div>
