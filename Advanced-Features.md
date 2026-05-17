@@ -284,6 +284,14 @@ Autosave is accessible from the **More menu** (⋯) in the default toolbar.
 4. The status bar shows "Autosaving..." / "Saved locally"
 5. On next page load, if autosave was enabled, content is **restored automatically**
 
+Autosave storage is scoped by page URL and editor identity by default. If your app edits different records on the same URL, pass `autosaveKey` to isolate drafts explicitly:
+
+```javascript
+new NeikiEditor('#editor', {
+    autosaveKey: 'article-42'
+});
+```
+
 ### When Autosave is Disabled
 
 - No automatic saves occur
