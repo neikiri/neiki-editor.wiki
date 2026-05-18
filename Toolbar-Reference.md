@@ -108,12 +108,13 @@ The `insertDropdown` toolbar item renders a single **Insert** button (➕) that 
 |------|-------------|
 | **Link** | Insert or edit a hyperlink (opens a modal dialog) |
 | **Image** | Insert image via URL or file upload (opens a modal dialog) |
+| **Video** | Insert video via URL or file upload (opens a modal dialog) |
 | **Table** | Insert a table with custom rows, columns, and optional header |
 | **Emoji** | Open emoji picker (100+ emojis) |
 | **Symbol** | Open special characters picker (©, ®, €, π, Ω, arrows, etc.) |
 
 > [!TIP]
-> You can still use `link`, `image`, `table`, `emoji`, `specialChars` as standalone toolbar buttons if you prefer individual icons instead of the consolidated dropdown.
+> You can still use `link`, `image`, `video`, `table`, `emoji`, `specialChars` as standalone toolbar buttons if you prefer individual icons instead of the consolidated dropdown.
 
 ### Link Dialog
 
@@ -135,6 +136,14 @@ After insertion, click any image to select it. An **image toolbar** appears abov
 
 > [!IMPORTANT]
 > Uploaded images are embedded as **base64 data URIs** directly in the HTML content unless `imageUploadHandler` is configured. For large images, consider hosting them on a server and using the URL option or the upload handler instead.
+
+### Video Dialog
+
+The video modal offers two ways to add videos:
+- **URL input** — paste any video URL
+- **File upload** — converts to base64 and embeds in content (or uploads via `videoUploadHandler` if configured)
+
+Inserted videos are added as `<video controls>` elements. They can also be resized and repositioned like images.
 
 ### Emoji & Special Characters
 
@@ -160,7 +169,7 @@ Standalone utility buttons for the toolbar.
 | `undo` | Undo the last action | `Ctrl+Z` |
 | `redo` | Redo the last undone action | `Ctrl+Y` / `Ctrl+Shift+Z` |
 | `findReplace` | Open Find & Replace bar with regex support | — |
-| `viewCode` | Toggle HTML source code view | — |
+| `viewCode` | Toggle formatted HTML source code view with syntax highlighting | — |
 
 ### Find & Replace Features
 
@@ -186,16 +195,16 @@ The `moreMenu` toolbar item renders a **⋯** button pushed to the right edge of
 | **Print** | Open the browser print dialog for editor content |
 | **Autosave** | Toggle autosave to `localStorage` (shows status badge) |
 | **Clear all** | Clear all editor content (styled in red as a destructive action) |
-| **Toggle Theme** | Switch between Light ☀️ and Dark 🌙 theme |
+| **Change theme** | Choose Light, Dark, Blue, or Dark Blue from a select |
 | **Fullscreen** | Toggle fullscreen editing mode |
 | **Help** | Show help modal with author, version, GitHub and documentation links |
 
 ### Theme Toggle
 
-The theme toggle in the More menu switches between Light and Dark themes. The selected theme **persists across page reloads** via `localStorage`.
+The Change theme select in the More menu lets users choose Light, Dark, Blue, or Dark Blue. The selected theme **persists across page reloads** via `localStorage`.
 
 > [!TIP]
-> You can also toggle the theme programmatically: `editor.toggleTheme();` or set a specific theme: `editor.setTheme('dark');`
+> You can also toggle the theme programmatically: `editor.toggleTheme();` or set a specific theme: `editor.setTheme('dark-blue');`
 
 ### Autosave
 
