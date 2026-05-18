@@ -3,9 +3,9 @@
 # 🖊️ Neiki's Editor Wiki
 
 **Lightweight WYSIWYG Rich Text Editor**
-*Zero dependencies · 30+ tools · Light & Dark themes*
+*Zero dependencies · 30+ tools · Light, Dark, Blue & Dark Blue themes*
 
-[![Version](https://img.shields.io/badge/Version-2.10.1-2563EB?style=for-the-badge&logo=semantic-release&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor)
+[![Version](https://img.shields.io/badge/Version-3.0.1-2563EB?style=for-the-badge&logo=semantic-release&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor)
 [![License](https://img.shields.io/badge/License-AGPLv3-2563EB?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor/blob/main/LICENSE)
 
 </div>
@@ -82,7 +82,7 @@ Welcome to the official **Neiki's Editor** documentation wiki! Here you'll find 
 <td width="50%">
 
 ### 🎨 Themes & UI
-- Light & Dark themes with toggle
+- Light, Dark, Blue, and Dark Blue themes with toggle
 - Localization (English, Czech)
 - Floating toolbar on text selection (with move block buttons)
 - Fullscreen editing mode
