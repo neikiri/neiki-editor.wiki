@@ -1,6 +1,6 @@
 # ⚙️ Configuration
 
-Neiki's Editor is fully configurable. Pass an options object as the second argument to customize behavior, appearance, and toolbar layout.
+> All configuration options for Neiki's Editor, with types, defaults, and examples.
 
 ---
 
@@ -8,75 +8,47 @@ Neiki's Editor is fully configurable. Pass an options object as the second argum
 
 ```javascript
 const editor = new NeikiEditor('#editor', {
-    // your options here
+    // options here
 });
 ```
 
 > [!NOTE]
-> All options are optional. The editor works with **zero configuration** out of the box.
+> All options are **optional**. The editor works with zero configuration out of the box.
 
 ---
 
 ## 📊 Options Reference
 
 | Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `placeholder` | `string` | `'Start typing...'` | Placeholder text shown when editor is empty |
+|---|---|---|---|
+| `placeholder` | `string` | `'Start typing...'` | Ghost text shown when the editor is empty |
 | `minHeight` | `number` | `300` | Minimum editor height in pixels |
-| `maxHeight` | `number\|null` | `null` | Maximum height in pixels (enables scroll when exceeded). When `null`, the toolbar uses `position: sticky` to stay visible while scrolling. |
+| `maxHeight` | `number\|null` | `null` | Maximum height in pixels; enables scroll when exceeded. When `null`, the toolbar uses `position: sticky`. |
 | `autofocus` | `boolean` | `false` | Automatically focus the editor on initialization |
 | `spellcheck` | `boolean` | `true` | Enable browser spellcheck |
-| `readonly` | `boolean` | `false` | Make editor read-only (content is visible but not editable) |
-| `theme` | `string` | `'light'` | Initial theme — `'light'`, `'dark'`, `'blue'`, or `'dark-blue'` |
-| `language` | `string` | `'en'` | UI language — `en`, `cs`, `zh`, `es`, `de`, `fr`, `pt`, `ja` |
-| `autosaveKey` | `string\|null` | `null` | Custom `localStorage` scope for autosave content and enabled state |
-| `toolbar` | `array` | *(see below)* | Array of toolbar button identifiers |
+| `readonly` | `boolean` | `false` | Make editor read-only (visible but not editable) |
+| `theme` | `string` | `'light'` | Initial theme: `'light'`, `'dark'`, `'blue'`, `'dark-blue'` |
+| `language` | `string` | `'en'` | UI language: `en`, `cs`, `zh`, `es`, `de`, `fr`, `pt`, `ja` |
+| `autosaveKey` | `string\|null` | `null` | Custom `localStorage` scope for autosave isolation |
+| `toolbar` | `array` | *(default set)* | Array of toolbar button identifiers |
+| `customClass` | `string\|null` | `null` | Extra CSS class appended to the content area |
+| `showHelp` | `boolean` | `true` | Show Help button in the More menu (⋯) |
+| `imageUploadHandler` | `function\|null` | `null` | Async `(file) => Promise<url>` for server image uploads |
+| `videoUploadHandler` | `function\|null` | `null` | Async `(file) => Promise<url>` for server video uploads |
+| `translations` | `object` | `{}` | Custom/override translation strings |
 | `onChange` | `function\|null` | `null` | Callback fired on every content change |
-| `onSave` | `function\|null` | `null` | Callback fired on save (Ctrl+S or More menu → Save) |
+| `onSave` | `function\|null` | `null` | Callback fired on save (`Ctrl+S` or More → Save) |
 | `onFocus` | `function\|null` | `null` | Callback fired when editor gains focus |
 | `onBlur` | `function\|null` | `null` | Callback fired when editor loses focus |
 | `onReady` | `function\|null` | `null` | Callback fired once the editor is fully initialized |
-| `showHelp` | `boolean` | `true` | Show Help button in More menu (⋯) |
-| `imageUploadHandler` | `function\|null` | `null` | Async callback `(file) => Promise<url>` for uploading images to a server/CDN instead of base64 |
-| `videoUploadHandler` | `function\|null` | `null` | Async callback `(file) => Promise<url>` for uploading videos to a server/CDN instead of base64 |
-| `customClass` | `string\|null` | `null` | Custom CSS class appended to the editor content area alongside `neiki-content` |
 
 ---
 
-### `customClass`
-
-Appends a custom CSS class to the editor content area element. The default `neiki-content` class is always present; your class is added alongside it.
-
-> **Note:** The old `custom_class` name is still accepted for backward compatibility.
-
-```javascript
-new NeikiEditor('#editor', {
-    customClass: 'custom-content'
-});
-```
-
-This renders as:
-
-```html
-<div class="neiki-content custom-content" contenteditable="true"></div>
-```
-
-This makes it easy to apply custom styles without overriding the default `.neiki-content` class:
-
-```css
-.custom-content {
-  font-family: 'Georgia', serif;
-  font-size: 18px;
-}
-```
-
----
-
-## 🔧 Detailed Option Descriptions
+## 🔧 Option Details
 
 ### `placeholder`
 
-Displayed as ghost text when the editor is empty. Disappears as soon as the user starts typing.
+Shown as ghost text when the editor is empty. Disappears when the user starts typing.
 
 ```javascript
 new NeikiEditor('#editor', {
@@ -88,96 +60,66 @@ new NeikiEditor('#editor', {
 
 ### `minHeight` / `maxHeight`
 
-Control the editor's vertical size. When `maxHeight` is set, the content area becomes scrollable.
+Control the vertical size of the editor:
 
 ```javascript
 new NeikiEditor('#editor', {
     minHeight: 200,
-    maxHeight: 600
+    maxHeight: 600    // content scrolls after 600px
 });
 ```
 
 > [!TIP]
-> Set `maxHeight: null` (default) for an editor that grows with its content without a scroll limit. In this mode, the toolbar uses `position: sticky` to remain visible at the top of the viewport while scrolling long content.
+> With `maxHeight: null` (default), the editor grows with content and the toolbar becomes sticky — it stays visible while the user scrolls through long documents.
 
 ---
 
 ### `theme`
 
-Set the initial color theme. The user can change themes at runtime using the Change theme select in the More menu, or by adding `themeToggle` as a standalone toolbar select.
+Set the initial color theme. The user can change themes at runtime via the More menu.
 
 ```javascript
 new NeikiEditor('#editor', {
-    theme: 'dark'
+    theme: 'dark'   // 'light' | 'dark' | 'blue' | 'dark-blue'
 });
 ```
 
-Available themes are `light`, `dark`, `blue`, and `dark-blue`.
-
-The chosen theme persists across page reloads via `localStorage`.
-
 > [!IMPORTANT]
-> If the user has previously toggled the theme, the persisted value overrides the `theme` config option. This ensures user preference is always respected.
+> If the user has previously toggled the theme, the persisted `localStorage` value overrides this config option. User preference is always respected. See [Themes & Styling](Themes-and-Styling) for details.
 
 ---
 
 ### `language`
 
-Set the UI language for all toolbar tooltips, modal dialogs, status bar texts, and system messages.
+Set the UI language. Affects all tooltips, modals, status bar text, and system messages.
 
 ```javascript
 new NeikiEditor('#editor', {
-    language: 'cs'  // Czech UI
+    language: 'cs'   // Czech UI
 });
 ```
 
-Built-in languages:
-- `'en'` — English (default)
-- `'cs'` — Czech
-- `'zh'` — Chinese
-- `'es'` — Spanish
-- `'de'` — German
-- `'fr'` — French
-- `'pt'` — Portuguese
-- `'ja'` — Japanese
+**Available languages:**
 
----
+| Code | Language |
+|---|---|
+| `en` | English (default) |
+| `cs` | Czech |
+| `zh` | Chinese |
+| `es` | Spanish |
+| `de` | German |
+| `fr` | French |
+| `pt` | Portuguese |
+| `ja` | Japanese |
 
-### `translations`
-
-Pass custom translations directly in config. Keys you provide are merged with built-in ones — you only need to override what you want.
-
-```javascript
-new NeikiEditor('#editor', {
-    language: 'de',
-    translations: {
-        de: {
-            'toolbar.bold': 'Fett (Strg+B)',
-            'toolbar.italic': 'Kursiv (Strg+I)',
-            // English is used as fallback for missing keys
-        }
-    }
-});
-```
-
-You can also register translations globally using the static method:
-
-```javascript
-NeikiEditor.addTranslation('de', {
-    'toolbar.bold': 'Fett (Strg+B)',
-    'toolbar.italic': 'Kursiv (Strg+I)',
-});
-
-const editor = new NeikiEditor('#editor', { language: 'de' });
-```
+> [!NOTE]
+> Language must be set at initialization. Changing it at runtime requires re-initializing the editor.
 
 ---
 
 ### `autosaveKey`
 
-Autosave uses `localStorage` keys scoped by the current page URL and the editor element identity by default. This prevents multiple editors on the same origin from overwriting each other's local drafts.
-
-Use `autosaveKey` when your app edits different records under the same URL or when you need a custom stable scope:
+By default, autosave is scoped to the page URL + editor identity. When your app edits different records at the same URL, use `autosaveKey` to isolate drafts:
 
 ```javascript
 new NeikiEditor('#editor', {
@@ -185,50 +127,65 @@ new NeikiEditor('#editor', {
 });
 ```
 
-You can also set the same value in markup with `data-neiki-autosave-key`.
+See [Advanced Features — Autosave](Advanced-Features#-autosave) for full details.
+
+---
+
+### `customClass`
+
+Appends an extra CSS class to the content area alongside the default `neiki-content` class:
+
+```javascript
+new NeikiEditor('#editor', {
+    customClass: 'my-custom-content'
+});
+```
+
+Renders as:
+
+```html
+<div class="neiki-content my-custom-content" contenteditable="true"></div>
+```
+
+Use it to apply custom typography without touching the default styles:
+
+```css
+.my-custom-content {
+    font-family: 'Georgia', serif;
+    font-size: 18px;
+    line-height: 1.8;
+}
+```
+
+> [!NOTE]
+> The old name `custom_class` is still accepted for backward compatibility.
 
 ---
 
 ### `imageUploadHandler`
 
-An async function that receives a `File` object and returns a `Promise<string>` resolving to the image URL. When provided, **all image insertions** (file upload dialog, drag & drop, clipboard paste) use this handler instead of embedding base64 data.
+An async callback for uploading images to your server instead of embedding them as base64. Applies to file picker, drag & drop, and clipboard paste.
 
 ```javascript
 new NeikiEditor('#editor', {
     imageUploadHandler: async (file) => {
         const formData = new FormData();
         formData.append('image', file);
-
-        const response = await fetch('/api/upload', {
-            method: 'POST',
-            body: formData
-        });
-
-        const data = await response.json();
-        return data.url; // e.g. 'https://cdn.example.com/images/photo.jpg'
+        const res = await fetch('/api/upload', { method: 'POST', body: formData });
+        const data = await res.json();
+        return data.url;  // must return the final image URL
     }
 });
 ```
 
-When `imageUploadHandler` is set:
-- The image dialog accepts **multiple files** — each file is uploaded sequentially via the handler
-- **Drag & drop** images are uploaded via the handler instead of being converted to base64
-- **Clipboard paste** images are uploaded via the handler
-- The dialog hint text changes to "Will be uploaded via handler"
-
-When `imageUploadHandler` is `null` (default):
-- Single file uploads are converted to base64 (existing behavior)
-- Multiple file uploads are each converted to base64 and inserted sequentially
-- Clipboard pasted images are converted to base64
-
 > [!TIP]
-> Using `imageUploadHandler` is strongly recommended for production. It keeps the HTML content lightweight and allows browsers to cache images efficiently.
+> Using `imageUploadHandler` is strongly recommended for production. It prevents bloated base64 content and lets browsers cache images properly.
 
 ---
 
 ### `videoUploadHandler`
 
-An async function that receives a video `File` object and returns a `Promise<string>` resolving to the video URL. When provided, Insert > Video file uploads use this handler instead of embedding base64 data.
+Same as `imageUploadHandler` but for videos. Without it, video files are embedded as base64.
 
 ```javascript
 new NeikiEditor('#editor', {
@@ -242,30 +199,85 @@ new NeikiEditor('#editor', {
 });
 ```
 
-When `videoUploadHandler` is `null` (default), selected videos are converted to base64 and inserted as `<video controls>`.
+---
+
+### `translations`
+
+Override or extend any built-in translation string. Keys you provide are merged with the built-in ones — you only need to supply what you want to change.
+
+```javascript
+new NeikiEditor('#editor', {
+    language: 'en',
+    translations: {
+        'toolbar.bold': 'Make it bold',
+        'placeholder': 'Start your story...'
+    }
+});
+```
 
 ---
 
-### `toolbar`
+### Callbacks
 
-An array defining which buttons appear in the toolbar and in what order. Use `'|'` as a visual separator.
+All callbacks receive the editor instance or relevant data:
+
+```javascript
+new NeikiEditor('#editor', {
+    onReady: function(editor) {
+        console.log('Editor ready!', editor);
+    },
+
+    onChange: function(content) {
+        // fires on every keystroke / change
+        console.log('New content:', content);
+    },
+
+    onSave: function(content) {
+        // fires on Ctrl+S or More → Save
+        fetch('/api/save', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ content })
+        });
+    },
+
+    onFocus: function() {
+        document.title = '✏️ Editing...';
+    },
+
+    onBlur: function() {
+        document.title = 'My Page';
+    }
+});
+```
+
+---
+
+## 🏗️ Toolbar Configuration
+
+Customize the toolbar by passing an array of button identifiers:
 
 ```javascript
 new NeikiEditor('#editor', {
     toolbar: [
-        'viewCode', 'undo', 'redo', 'findReplace', '|',
         'bold', 'italic', 'underline', '|',
         'heading', 'fontSize', '|',
+        'bulletList', 'numberedList', '|',
         'insertDropdown', '|',
         'moreMenu'
     ]
 });
 ```
 
-#### Default Toolbar
+- Use `'|'` as a separator between groups. Groups wrap as whole units on narrow screens.
+- Plugin buttons are referenced by their registered `name`.
+
+For the full list of available buttons, see the [Toolbar Reference](Toolbar-Reference).
+
+**Default toolbar** (all features):
 
 ```javascript
-[
+toolbar: [
     'viewCode', 'undo', 'redo', 'findReplace', '|',
     'bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'code', 'removeFormat', '|',
     'heading', 'fontFamily', 'fontSize', '|',
@@ -278,146 +290,16 @@ new NeikiEditor('#editor', {
 ]
 ```
 
-The `insertDropdown` item consolidates Link, Image, Video, Table, Emoji, and Symbol into a single dropdown button. The `moreMenu` item provides Save, Preview, Download, Print, Autosave, Clear all, Change theme, Fullscreen, and Help in a dropdown pushed to the right edge of the toolbar.
-
-> [!NOTE]
-> You can still use standalone toolbar items like `link`, `image`, `video`, `table`, `emoji`, `specialChars`, `fullscreen`, `themeToggle`, `autosave`, `print` directly in the toolbar array if you prefer individual buttons.
-
-For a complete list of all buttons, see **[Toolbar Reference](Toolbar-Reference)**.
-
----
-
-### `onChange`
-
-Called every time the editor content changes. Receives the HTML content string and the editor instance.
-
-```javascript
-new NeikiEditor('#editor', {
-    onChange: function(content, editor) {
-        console.log('New content:', content);
-        document.getElementById('preview').innerHTML = content;
-    }
-});
-```
-
-> [!TIP]
-> For auto-saving to a server, wrap your save logic in a debounce function to avoid excessive requests:
-> ```javascript
-> onChange: debounce(function(content) {
->     fetch('/api/save', {
->         method: 'POST',
->         body: JSON.stringify({ content })
->     });
-> }, 2000)
-> ```
-
----
-
-### `onSave`
-
-Called when the user presses **Ctrl+S** or clicks **Save** in the More menu (⋯). Receives the HTML content string and the editor instance.
-
-```javascript
-new NeikiEditor('#editor', {
-    onSave: function(content, editor) {
-        fetch('/api/save', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ content })
-        });
-    }
-});
-```
-
-> [!TIP]
-> Unlike `onChange`, `onSave` is triggered only on explicit user action (keyboard shortcut or menu), making it ideal for save-to-server logic without needing debounce.
-
----
-
-### `onReady`
-
-Called once when the editor has finished initializing. Useful for setup tasks that depend on the editor being ready.
-
-```javascript
-new NeikiEditor('#editor', {
-    onReady: function(editor) {
-        console.log('Editor is ready!');
-        editor.focus();
-    }
-});
-```
-
----
-
-### `readonly`
-
-When `true`, the editor displays content in the styled editor UI but prevents any editing.
-
-```javascript
-new NeikiEditor('#editor', {
-    readonly: true
-});
-```
-
----
-
-### `showHelp`
-
-Controls whether the **Help** button appears in the More menu (⋯). When clicked, it opens a modal with logo, author, version, and links to GitHub and documentation.
-
-```javascript
-new NeikiEditor('#editor', {
-    showHelp: false  // hide Help from More menu
-});
-```
-
----
-
-## 🏗️ Full Configuration Example
-
-```javascript
-const editor = new NeikiEditor('#editor', {
-    placeholder: 'Start writing your blog post...',
-    minHeight: 400,
-    maxHeight: 800,
-    autofocus: true,
-    spellcheck: true,
-    readonly: false,
-    theme: 'light',
-    toolbar: [
-        'viewCode', 'undo', 'redo', 'findReplace', '|',
-        'bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'removeFormat', '|',
-        'heading', 'fontFamily', 'fontSize', '|',
-        'foreColor', 'backColor', '|',
-        'alignLeft', 'alignCenter', 'alignRight', 'alignJustify', '|',
-        'indent', 'outdent', '|',
-        'bulletList', 'numberedList', 'blockquote', 'horizontalRule', '|',
-        'insertDropdown', '|',
-        'moreMenu'
-    ],
-    onChange: function(content, editor) {
-        console.log('Content length:', content.length);
-    },
-    onSave: function(content, editor) {
-        console.log('Save triggered');
-    },
-    onReady: function(editor) {
-        console.log("Neiki's Editor v3.0.1 initialized");
-    },
-    showHelp: true,
-    imageUploadHandler: null, // set to async (file) => url for server uploads
-    videoUploadHandler: null, // set to async (file) => url for video uploads
-    custom_class: null // optional custom CSS class for the content area
-});
-```
-
 ---
 
 ## 🔗 Related Pages
 
-- **[🔧 Toolbar Reference](Toolbar-Reference)** — All available toolbar buttons
-- **[🔌 Plugin API](Plugin-API)** — Extend the editor with custom functionality
-- **[🧩 Advanced Features](Advanced-Features)** — Themes, autosave, tables, and more
+| | |
+|---|---|
+| [🔧 Toolbar Reference](Toolbar-Reference) | All available toolbar button identifiers |
+| [🔌 Plugin API](Plugin-API) | Add custom buttons via plugins |
+| [🧩 Advanced Features](Advanced-Features) | Autosave, themes, i18n deep dives |
+| [🎨 Themes & Styling](Themes-and-Styling) | CSS customization guide |
 
 ---
 

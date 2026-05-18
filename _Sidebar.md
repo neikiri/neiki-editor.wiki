@@ -6,10 +6,11 @@
 
 **Getting Started**
 - [🚀 Installation & Quick Start](Getting-Started)
+- [⚙️ Configuration](Configuration)
 
 **Reference**
-- [⚙️ Configuration](Configuration)
 - [🔧 Toolbar Reference](Toolbar-Reference)
+- [📋 API Reference](API-Reference)
 
 **Extending**
 - [🔌 Plugin API](Plugin-API)
@@ -17,9 +18,14 @@
 **Integration**
 - [🔗 Integration Guide](Integration-Guide)
 
-**Features**
+**Features & UI**
 - [🧩 Advanced Features](Advanced-Features)
+- [🎨 Themes & Styling](Themes-and-Styling)
+
+**Project**
+- [🔒 Security](Security)
+- [📋 Changelog](Changelog)
 
 ---
 
-<sub>v3.0.1 · [GNU AGPLv3 License](https://github.com/neikiri/neiki-editor/blob/main/LICENSE)</sub>
+<sub>v3.0.1 · [AGPLv3](https://github.com/neikiri/neiki-editor/blob/main/LICENSE) · [Live Demo](https://neikiri.dev/editor)</sub>

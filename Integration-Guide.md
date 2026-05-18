@@ -1,6 +1,6 @@
 # 🔗 Integration Guide
 
-Learn how to integrate Neiki's Editor into your existing projects — PHP, Vue.js, React, or plain AJAX.
+> Integrate Neiki's Editor into PHP, Vue.js, React, Laravel, and plain AJAX projects.
 
 ---
 
@@ -8,10 +8,7 @@ Learn how to integrate Neiki's Editor into your existing projects — PHP, Vue.j
 
 ### Using the PHP Helper (Recommended)
 
-Neiki's Editor ships with a PHP helper class in `php/neiki-editor.php` that handles asset loading, rendering, and HTML sanitization.
-
-> [!TIP]
-> The PHP helper is the easiest way to integrate the editor into any PHP project — CMS, blog, admin panel, or custom application.
+The editor ships with `php/neiki-editor.php` — a helper class that handles asset loading, rendering, and HTML sanitization.
 
 #### Step 1 — Include the helper
 
@@ -27,7 +24,7 @@ Neiki's Editor ships with a PHP helper class in `php/neiki-editor.php` that hand
 </head>
 ```
 
-This outputs both the CSS `<link>` and JS `<script>` tags. It prevents duplicate includes if called multiple times.
+This outputs the CSS `<link>` and JS `<script>` tags and prevents duplicate includes if called multiple times.
 
 #### Step 3 — Render the editor
 
@@ -57,20 +54,20 @@ $stmt->execute([$cleanHTML, $articleId]);
 ```
 
 > [!CAUTION]
-> **Always sanitize** user-submitted HTML before saving to a database. The `NeikiEditor::sanitize()` method strips dangerous tags (`<script>`, `<iframe>`, etc.), event handler attributes (`onclick`, `onerror`), and `javascript:` protocol URLs.
+> **Always sanitize** user-submitted HTML server-side before saving to a database. `NeikiEditor::sanitize()` strips dangerous tags (`<script>`, `<iframe>`), event handler attributes (`onclick`, `onerror`), and `javascript:` protocol URLs.
 
-#### PHP Helper API Reference
+---
+
+### PHP Helper API Reference
 
 | Method | Description |
-|--------|-------------|
-| `NeikiEditor::assets()` | Output CSS & JS tags from CDN. Call once per page. |
+|---|---|
+| `NeikiEditor::assets()` | Output CDN CSS + JS tags. Call once per page. |
 | `NeikiEditor::assets(true, '/path/to/dist')` | Use local files instead of CDN. |
-| `NeikiEditor::render($id, $content, $options)` | Render a `<textarea>` with auto-initialization script. |
+| `NeikiEditor::render($id, $content, $options)` | Render `<textarea>` with initialization script. |
 | `NeikiEditor::sanitize($html)` | Sanitize HTML — strips dangerous tags and attributes. |
 
 #### Using Local Assets
-
-If you're hosting the editor files yourself instead of using CDN:
 
 ```php
 <?= NeikiEditor::assets(true, '/assets/vendor/neiki-editor/dist') ?>
@@ -78,9 +75,7 @@ If you're hosting the editor files yourself instead of using CDN:
 
 ---
 
-### Manual PHP Integration
-
-If you prefer not to use the helper class:
+### Manual PHP Integration (Without Helper)
 
 ```php
 <head>
@@ -99,74 +94,76 @@ If you prefer not to use the helper class:
 </body>
 ```
 
-> [!IMPORTANT]
-> When outputting user content into a `<textarea>`, always use `htmlspecialchars()` to prevent XSS. The PHP helper handles this automatically.
-
 ---
 
-## 💾 AJAX Save
+## ⚛️ React Integration
 
-Save content asynchronously without a full page refresh.
+### Functional Component with Hooks
 
-### Using `onSave` (Recommended)
+```jsx
+import { useEffect, useRef } from 'react';
 
-The `onSave` callback is triggered when the user presses **Ctrl+S** or clicks **Save** in the More menu (⋯):
+function NeikiEditorComponent({ value, onChange, options = {} }) {
+    const textareaRef = useRef(null);
+    const editorRef = useRef(null);
+    const onChangeRef = useRef(onChange);
 
-```javascript
-const editor = new NeikiEditor('#editor', {
-    onSave: function(content) {
-        fetch('/api/articles/save', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-            },
-            body: JSON.stringify({ content })
-        })
-        .then(response => response.json())
-        .then(data => console.log('Saved:', data))
-        .catch(error => console.error('Save failed:', error));
-    }
-});
+    // Keep callback ref updated without re-initializing
+    useEffect(() => {
+        onChangeRef.current = onChange;
+    }, [onChange]);
+
+    useEffect(() => {
+        if (!textareaRef.current) return;
+
+        editorRef.current = new NeikiEditor(textareaRef.current, {
+            ...options,
+            onChange: (content) => {
+                onChangeRef.current?.(content);
+            }
+        });
+
+        if (value) {
+            editorRef.current.setContent(value);
+        }
+
+        return () => {
+            editorRef.current?.destroy();
+            editorRef.current = null;
+        };
+    }, []); // Initialize once only
+
+    return <textarea ref={textareaRef} defaultValue={value} />;
+}
+
+export default NeikiEditorComponent;
 ```
 
-### Using `onChange` with Debounce
+**Usage:**
 
-For auto-saving on every content change:
+```jsx
+import { useState } from 'react';
+import NeikiEditorComponent from './NeikiEditorComponent';
 
-```javascript
-const editor = new NeikiEditor('#editor', {
-    onChange: debounce(function(content) {
-        fetch('/api/articles/save', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-            },
-            body: JSON.stringify({ content })
-        })
-        .then(response => response.json())
-        .then(data => console.log('Saved:', data))
-        .catch(error => console.error('Save failed:', error));
-    }, 2000)
-});
+function ArticleForm() {
+    const [content, setContent] = useState('');
 
-// Simple debounce utility
-function debounce(fn, delay) {
-    let timer;
-    return function(...args) {
-        clearTimeout(timer);
-        timer = setTimeout(() => fn.apply(this, args), delay);
-    };
+    return (
+        <NeikiEditorComponent
+            value={content}
+            onChange={setContent}
+            options={{ minHeight: 400, theme: 'dark' }}
+        />
+    );
 }
 ```
 
-> [!TIP]
-> Use `onSave` for explicit saves (user-initiated), or `onChange` with debounce for auto-saving. A 2-second debounce prevents excessive API calls while the user is typing.
+> [!CAUTION]
+> Do **not** include `value` in the `useEffect` dependency array. This would destroy and recreate the editor on every keystroke. Use `setContent()` imperatively if you need to update content externally.
 
 ---
 
-## 🟢 Vue.js
+## 💚 Vue.js Integration
 
 ### Vue 3 (Composition API)
 
@@ -183,7 +180,6 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['update:modelValue']);
-
 const editorEl = ref(null);
 let editorInstance = null;
 
@@ -212,6 +208,8 @@ onBeforeUnmount(() => {
     <NeikiEditorComponent v-model="article.body" />
 </template>
 ```
+
+---
 
 ### Vue 2 (Options API)
 
@@ -243,84 +241,16 @@ export default {
 ```
 
 > [!NOTE]
-> Make sure to call `editor.destroy()` in your component's unmount/destroy lifecycle hook to prevent memory leaks.
+> Always call `editor.destroy()` in `onBeforeUnmount` / `beforeDestroy` to prevent memory leaks.
 
 ---
 
-## ⚛️ React
-
-### Functional Component with Hooks
-
-```jsx
-import { useEffect, useRef, useCallback } from 'react';
-
-function NeikiEditorComponent({ value, onChange, options = {} }) {
-    const textareaRef = useRef(null);
-    const editorRef = useRef(null);
-    const onChangeRef = useRef(onChange);
-
-    // Keep callback ref updated
-    useEffect(() => {
-        onChangeRef.current = onChange;
-    }, [onChange]);
-
-    useEffect(() => {
-        if (!textareaRef.current) return;
-
-        editorRef.current = new NeikiEditor(textareaRef.current, {
-            ...options,
-            onChange: (content) => {
-                onChangeRef.current?.(content);
-            }
-        });
-
-        if (value) {
-            editorRef.current.setContent(value);
-        }
-
-        return () => {
-            editorRef.current?.destroy();
-            editorRef.current = null;
-        };
-    }, []); // Initialize once
-
-    return <textarea ref={textareaRef} defaultValue={value} />;
-}
-
-export default NeikiEditorComponent;
-```
-
-**Usage:**
-
-```jsx
-import NeikiEditorComponent from './NeikiEditorComponent';
-
-function ArticleForm() {
-    const [content, setContent] = useState('');
-
-    return (
-        <NeikiEditorComponent
-            value={content}
-            onChange={setContent}
-            options={{ minHeight: 400, theme: 'dark' }}
-        />
-    );
-}
-```
-
-> [!CAUTION]
-> Do **not** pass `value` as a dependency to the `useEffect` that creates the editor. This would destroy and recreate the editor on every content change. Use `setContent()` to update content imperatively if needed.
-
----
-
-## 🧱 Laravel Blade
+## 🟠 Laravel Blade
 
 ```blade
 {{-- resources/views/components/editor.blade.php --}}
 
 @once
-@push('styles')
-@endpush
 @push('scripts')
 <script src="https://cdn.neikiri.dev/neiki-editor/neiki-editor.min.js"></script>
 @endpush
@@ -347,24 +277,65 @@ function ArticleForm() {
 
 ---
 
+## 📡 AJAX Auto-Save
+
+Save content automatically as the user types:
+
+```javascript
+function debounce(fn, delay) {
+    let timer;
+    return function(...args) {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn.apply(this, args), delay);
+    };
+}
+
+const editor = new NeikiEditor('#editor', {
+    onChange: debounce(function(content) {
+        fetch('/api/autosave', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.content
+            },
+            body: JSON.stringify({ content, id: articleId })
+        })
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById('save-status').textContent = 'Saved ' + new Date().toLocaleTimeString();
+        })
+        .catch(() => {
+            document.getElementById('save-status').textContent = 'Save failed';
+        });
+    }, 2000)
+});
+```
+
+---
+
 ## 📋 Integration Checklist
 
-Use this checklist to ensure a complete integration:
+Before going live, verify:
 
-- [ ] **Assets included** — CSS before JS, loaded once per page
-- [ ] **Textarea has unique ID** — required for initialization
-- [ ] **Editor initialized after DOM ready** — place `<script>` after the textarea or use `DOMContentLoaded`
-- [ ] **Content sanitized server-side** — never trust raw HTML from the client
-- [ ] **Destroy on unmount** — call `editor.destroy()` in SPA component cleanup
-- [ ] **CSRF token included** — for AJAX save requests (if applicable)
+- [ ] **Assets loaded once** — CSS before JS, no duplicates
+- [ ] **Textarea has a unique ID** — required for initialization
+- [ ] **Editor initialized after DOM ready** — `<script>` after textarea or use `DOMContentLoaded`
+- [ ] **Server-side sanitization** — never trust raw HTML from clients
+- [ ] **`destroy()` on unmount** — required in SPA components (Vue, React)
+- [ ] **CSRF token included** in AJAX save requests
+- [ ] **`imageUploadHandler` configured** for production (avoids base64 bloat)
+- [ ] **`autosaveKey` set** if multiple editors on same URL edit different records
 
 ---
 
 ## 🔗 Related Pages
 
-- **[🚀 Getting Started](Getting-Started)** — Installation and first steps
-- **[⚙️ Configuration](Configuration)** — All configuration options
-- **[🔌 Plugin API](Plugin-API)** — Extend with custom plugins
+| | |
+|---|---|
+| [🚀 Getting Started](Getting-Started) | Install and first steps |
+| [⚙️ Configuration](Configuration) | All init options |
+| [🔒 Security](Security) | Sanitization, XSS protection details |
+| [📋 API Reference](API-Reference) | `getContent`, `setContent`, `destroy` and all methods |
 
 ---
 

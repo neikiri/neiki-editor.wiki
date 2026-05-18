@@ -1,42 +1,38 @@
 # 🚀 Getting Started
 
-Get Neiki's Editor up and running in your project in under 2 minutes.
+> Get Neiki's Editor running in your project in under 2 minutes.
 
 ---
 
 ## 📦 Installation
 
-### CDN (Recommended)
+### Option 1 — CDN (Recommended)
 
-Add this single line — CSS is included automatically, always the **latest version**:
+One line. CSS is bundled automatically. Always loads the latest version:
 
 ```html
 <script src="https://cdn.neikiri.dev/neiki-editor/neiki-editor.min.js"></script>
 ```
 
-<details>
-<summary><b>📋 More installation options</b> (pinned version, separate CSS/JS, jsDelivr, self-hosted, PHP)</summary>
-<br>
-
-#### Pin a specific version
+### Option 2 — Pin a Specific Version
 
 ```html
 <script src="https://cdn.neikiri.dev/neiki-editor/3.0.1/neiki-editor.min.js"></script>
 ```
 
-#### Load CSS and JS separately
+### Option 3 — Separate CSS + JS
 
 ```html
 <!-- Latest -->
 <link rel="stylesheet" href="https://cdn.neikiri.dev/neiki-editor/neiki-editor.css">
 <script src="https://cdn.neikiri.dev/neiki-editor/neiki-editor.js"></script>
 
-<!-- Or pinned -->
+<!-- Pinned to 3.0.1 -->
 <link rel="stylesheet" href="https://cdn.neikiri.dev/neiki-editor/3.0.1/neiki-editor.css">
 <script src="https://cdn.neikiri.dev/neiki-editor/3.0.1/neiki-editor.js"></script>
 ```
 
-#### Alternative CDN — jsDelivr
+### Option 4 — jsDelivr (Alternative CDN)
 
 ```html
 <!-- Latest -->
@@ -44,27 +40,25 @@ Add this single line — CSS is included automatically, always the **latest vers
 
 <!-- Pinned -->
 <script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@3.0.1/dist/neiki-editor.min.js"></script>
-
-<!-- Separate files (latest) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@latest/dist/neiki-editor.css">
-<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@latest/dist/neiki-editor.js"></script>
-
-<!-- Separate files (pinned) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@3.0.1/dist/neiki-editor.css">
-<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@3.0.1/dist/neiki-editor.js"></script>
 ```
 
-#### Self-hosted
+### Option 5 — Self-Hosted
+
+Download the files from [GitHub Releases](https://github.com/neikiri/neiki-editor/releases) and serve them locally:
 
 ```html
-<script src="path/to/neiki-editor.min.js"></script>
-
-<!-- Or separate files -->
-<link rel="stylesheet" href="path/to/neiki-editor.css">
-<script src="path/to/neiki-editor.js"></script>
+<script src="/assets/neiki-editor.min.js"></script>
 ```
 
-#### PHP Helper
+### Option 6 — npm / Package Manager
+
+```bash
+npm install neiki-editor
+# or
+yarn add neiki-editor
+```
+
+### Option 7 — PHP Helper
 
 ```php
 <?php require_once 'php/neiki-editor.php'; ?>
@@ -74,9 +68,7 @@ Add this single line — CSS is included automatically, always the **latest vers
 ```
 
 > [!NOTE]
-> The PHP helper outputs both CSS and JS tags automatically and prevents duplicate includes. See the **[Integration Guide](Integration-Guide)** for full details.
-
-</details>
+> The PHP helper outputs both CSS and JS tags and prevents duplicate includes. See the [Integration Guide](Integration-Guide) for full PHP details.
 
 ---
 
@@ -90,7 +82,9 @@ Add this single line — CSS is included automatically, always the **latest vers
 </textarea>
 ```
 
-### Step 2 — Initialize the editor
+Any HTML content inside the textarea is loaded automatically.
+
+### Step 2 — Initialize
 
 ```html
 <script>
@@ -98,13 +92,14 @@ Add this single line — CSS is included automatically, always the **latest vers
 </script>
 ```
 
-That's it! The editor replaces the `<textarea>` with a fully functional WYSIWYG editor. Any existing content inside the textarea will be loaded automatically.
+That's it. The textarea is replaced with a full WYSIWYG editor.
+
+> [!IMPORTANT]
+> Always load the CSS **before** the JS file. The editor needs styles to render correctly during initialization.
 
 ---
 
-## 🧪 Complete Example
-
-Here's a full working HTML page:
+## 🧪 Complete Working Example
 
 ```html
 <!DOCTYPE html>
@@ -135,44 +130,44 @@ Here's a full working HTML page:
 </html>
 ```
 
-> [!IMPORTANT]
-> Always include the CSS file **before** the JS file. The editor needs styles to render correctly on initialization.
-
 ---
 
 ## 🎯 Initialization Targets
 
-You can initialize the editor on different element types:
+The editor can be attached to different element types:
 
 ### Textarea (most common)
-
 ```html
 <textarea id="editor"></textarea>
 <script>new NeikiEditor('#editor');</script>
 ```
 
-### Div
-
+### Div with existing content
 ```html
 <div id="editor"><p>Existing content</p></div>
 <script>new NeikiEditor('#editor');</script>
 ```
 
 ### By DOM reference
-
 ```javascript
 const element = document.getElementById('editor');
 const editor = new NeikiEditor(element);
+```
+
+### Multiple editors on one page
+```javascript
+const editor1 = new NeikiEditor('#editor-1', { theme: 'light' });
+const editor2 = new NeikiEditor('#editor-2', { theme: 'dark', minHeight: 200 });
 ```
 
 ---
 
 ## 🔄 Getting Content Back
 
-After the user edits content, retrieve it for saving:
+Retrieve the edited content for saving or processing:
 
 ```javascript
-// Get HTML content
+// Get HTML string
 const html = editor.getContent();
 
 // Get plain text (no HTML tags)
@@ -180,18 +175,50 @@ const text = editor.getText();
 
 // Check if editor is empty
 const empty = editor.isEmpty();
+
+// Get structured JSON
+const json = editor.getJSON();
 ```
 
-> [!TIP]
-> Use the `onChange` callback for real-time content tracking, the `onSave` callback for explicit saves (triggered by **Ctrl+S** or the More menu → Save), or retrieve content on form submit.
+### Common Pattern — Save on Form Submit
+
+```html
+<form id="my-form">
+    <textarea id="editor"></textarea>
+    <button type="submit">Save</button>
+</form>
+
+<script>
+    const editor = new NeikiEditor('#editor');
+
+    document.getElementById('my-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const content = editor.getContent();
+        // send content to your backend...
+    });
+</script>
+```
+
+### Common Pattern — Real-time Sync via `onChange`
+
+```javascript
+const editor = new NeikiEditor('#editor', {
+    onChange: function(content) {
+        document.getElementById('preview').innerHTML = content;
+    }
+});
+```
 
 ---
 
 ## 🔗 What's Next?
 
-- **[⚙️ Configuration](Configuration)** — Customize every aspect of the editor
-- **[🔧 Toolbar Reference](Toolbar-Reference)** — See all 30+ available buttons
-- **[🔗 Integration Guide](Integration-Guide)** — PHP, Vue.js, React examples
+| | |
+|---|---|
+| [⚙️ Configuration](Configuration) | Customize every aspect of the editor |
+| [🔧 Toolbar Reference](Toolbar-Reference) | See all 30+ toolbar buttons |
+| [📋 API Reference](API-Reference) | All methods and callbacks |
+| [🔗 Integration Guide](Integration-Guide) | PHP, Vue.js, React examples |
 
 ---
 

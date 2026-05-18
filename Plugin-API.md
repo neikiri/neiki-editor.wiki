@@ -1,19 +1,19 @@
 # 🔌 Plugin API
 
-Extend Neiki's Editor with custom functionality using the Plugin API. Plugins can add toolbar buttons, hook into initialization, and interact with the editor programmatically.
+> Extend Neiki's Editor with custom toolbar buttons, init hooks, and programmatic actions.
 
 ---
 
 ## 🧩 Overview
 
-Plugins are registered **globally** before or after editor initialization. Each plugin can optionally:
+Plugins are registered **globally** via `NeikiEditor.registerPlugin()` before or after editor initialization. A plugin can:
 
-- Add a **toolbar button** with a custom icon
+- Add a **toolbar button** with a custom SVG icon
 - Run an **action** when the button is clicked
-- Run an **init** function when the editor starts
+- Run an **init** function when the editor starts up
 
 > [!NOTE]
-> Plugins are registered globally via `NeikiEditor.registerPlugin()` and are available to **all** editor instances on the page.
+> Plugins are global — they are available to **all** editor instances on the page.
 
 ---
 
@@ -21,15 +21,23 @@ Plugins are registered **globally** before or after editor initialization. Each 
 
 ```javascript
 NeikiEditor.registerPlugin({
-    name: 'my-plugin',
-    icon: '<svg viewBox="0 0 24 24">...</svg>',
-    tooltip: 'My Custom Action',
+    name: 'my-plugin',            // unique identifier (required)
+    icon: '<svg viewBox="0 0 24 24">...</svg>',  // toolbar icon SVG
+    tooltip: 'My Custom Action',  // tooltip on hover
     action: function(editor) {
         // Called when toolbar button is clicked
     },
     init: function(editor) {
-        // Called once when editor initializes
+        // Called once when the editor initializes
     }
+});
+```
+
+Then include it in the `toolbar` config:
+
+```javascript
+new NeikiEditor('#editor', {
+    toolbar: ['bold', 'italic', '|', 'my-plugin', '|', 'moreMenu']
 });
 ```
 
@@ -38,15 +46,15 @@ NeikiEditor.registerPlugin({
 ## 📊 Plugin Properties
 
 | Property | Type | Required | Description |
-|----------|------|----------|-------------|
-| `name` | `string` | ✅ | Unique identifier for the plugin |
-| `icon` | `string` | ❌ | SVG icon markup for the toolbar button |
-| `tooltip` | `string` | ❌ | Tooltip text shown on hover |
-| `action` | `function(editor)` | ❌ | Handler called on toolbar button click |
-| `init` | `function(editor)` | ❌ | Handler called once during editor initialization |
+|---|---|---|---|
+| `name` | `string` | ✅ | Unique identifier. Referenced in the `toolbar` array. |
+| `icon` | `string` | ❌ | SVG markup for the toolbar button |
+| `tooltip` | `string` | ❌ | Hover tooltip text |
+| `action` | `function(editor)` | ❌ | Handler called when the toolbar button is clicked |
+| `init` | `function(editor)` | ❌ | Handler called once when the editor initializes |
 
 > [!IMPORTANT]
-> The `name` must be unique across all registered plugins. If you register two plugins with the same name, the second will overwrite the first.
+> Plugin names must be **unique**. Registering a second plugin with the same name overwrites the first.
 
 ---
 
@@ -54,7 +62,7 @@ NeikiEditor.registerPlugin({
 
 ### Word Counter Alert
 
-A simple plugin that shows a word count alert:
+Show a word and character count dialog:
 
 ```javascript
 NeikiEditor.registerPlugin({
@@ -62,7 +70,7 @@ NeikiEditor.registerPlugin({
     icon: '<svg viewBox="0 0 24 24"><path d="M3 18h12v-2H3v2zM3 6v2h18V6H3zm0 7h18v-2H3v2z"/></svg>',
     tooltip: 'Show Word Count',
     action: function(editor) {
-        const text = editor.getContent().replace(/<[^>]*>/g, '');
+        const text = editor.getText();
         const words = text.trim().split(/\s+/).filter(Boolean).length;
         const chars = text.length;
         alert(`Words: ${words}\nCharacters: ${chars}`);
@@ -74,7 +82,7 @@ NeikiEditor.registerPlugin({
 
 ### Insert Timestamp
 
-Insert the current date and time at the cursor position:
+Insert current date/time at the cursor position:
 
 ```javascript
 NeikiEditor.registerPlugin({
@@ -91,36 +99,7 @@ NeikiEditor.registerPlugin({
 
 ---
 
-### Auto-Capitalize Headings
-
-A plugin that automatically capitalizes the first letter of every heading on init:
-
-```javascript
-NeikiEditor.registerPlugin({
-    name: 'auto-capitalize',
-    init: function(editor) {
-        editor.contentArea.addEventListener('input', function() {
-            const headings = editor.contentArea.querySelectorAll('h1, h2, h3, h4, h5, h6');
-            headings.forEach(function(h) {
-                if (h.textContent.length > 0) {
-                    const first = h.textContent.charAt(0);
-                    if (first !== first.toUpperCase()) {
-                        // Use selection-safe approach
-                        h.textContent = first.toUpperCase() + h.textContent.slice(1);
-                    }
-                }
-            });
-        });
-    }
-});
-```
-
-> [!CAUTION]
-> Be careful with `init` plugins that modify content on every input event — they can interfere with the user's typing and cursor position. Always test thoroughly.
-
----
-
-### Insert Divider with Style
+### Insert Styled Divider
 
 ```javascript
 NeikiEditor.registerPlugin({
@@ -137,9 +116,9 @@ NeikiEditor.registerPlugin({
 
 ---
 
-### Clear Formatting & Normalize
+### Clear All Formatting
 
-A cleanup plugin that strips all inline styles and extra attributes:
+Strip inline styles and attributes from content:
 
 ```javascript
 NeikiEditor.registerPlugin({
@@ -155,9 +134,86 @@ NeikiEditor.registerPlugin({
 
 ---
 
-## 📋 Listing Plugins
+### Auto-Capitalize Headings (init hook)
 
-Retrieve all registered plugins:
+Run code on every input event using the `init` hook:
+
+```javascript
+NeikiEditor.registerPlugin({
+    name: 'auto-capitalize',
+    init: function(editor) {
+        editor.contentArea.addEventListener('input', function() {
+            const headings = editor.contentArea.querySelectorAll('h1, h2, h3, h4, h5, h6');
+            headings.forEach(function(h) {
+                if (h.textContent.length > 0) {
+                    const first = h.textContent.charAt(0);
+                    if (first !== first.toUpperCase()) {
+                        h.textContent = first.toUpperCase() + h.textContent.slice(1);
+                    }
+                }
+            });
+        });
+    }
+});
+```
+
+> [!CAUTION]
+> Be careful with `init` plugins that modify the DOM on every input — they can interfere with cursor position. Always test thoroughly and handle edge cases.
+
+---
+
+### Character Limit
+
+Enforce a maximum character count:
+
+```javascript
+NeikiEditor.registerPlugin({
+    name: 'char-limit',
+    init: function(editor) {
+        const MAX = 5000;
+        editor.contentArea.addEventListener('input', function() {
+            const text = editor.getText();
+            if (text.length > MAX) {
+                // truncate to limit
+                const truncated = text.slice(0, MAX);
+                editor.setContent('<p>' + truncated + '</p>');
+                alert(`Character limit of ${MAX} reached.`);
+            }
+        });
+    }
+});
+```
+
+---
+
+### Export as Markdown (action plugin)
+
+```javascript
+NeikiEditor.registerPlugin({
+    name: 'export-markdown',
+    icon: '<svg viewBox="0 0 24 24"><path d="M20.56 18H3.44C2.65 18 2 17.37 2 16.59V7.41C2 6.63 2.65 6 3.44 6h17.12C21.35 6 22 6.63 22 7.41v9.18c0 .78-.65 1.41-1.44 1.41zM9.5 16v-4.5l2.5 3 2.5-3V16H16V8h-1.5l-2.5 3-2.5-3H8v8h1.5zm-5-3v-2H6V9H4.5v2H3l2 2 2-2H5.5zm11.75.25L18 11.5h-1.25V9h-1.5v2.5H14l2.25 2.25z"/></svg>',
+    tooltip: 'Copy as Markdown',
+    action: function(editor) {
+        // Simple HTML-to-markdown conversion
+        let md = editor.getContent()
+            .replace(/<h1>(.*?)<\/h1>/gi, '# $1\n')
+            .replace(/<h2>(.*?)<\/h2>/gi, '## $1\n')
+            .replace(/<h3>(.*?)<\/h3>/gi, '### $1\n')
+            .replace(/<strong>(.*?)<\/strong>/gi, '**$1**')
+            .replace(/<em>(.*?)<\/em>/gi, '*$1*')
+            .replace(/<p>(.*?)<\/p>/gi, '$1\n\n')
+            .replace(/<[^>]+>/g, '');
+
+        navigator.clipboard.writeText(md.trim()).then(() => {
+            alert('Copied as Markdown!');
+        });
+    }
+});
+```
+
+---
+
+## 📋 Listing Registered Plugins
 
 ```javascript
 const plugins = NeikiEditor.getPlugins();
@@ -177,11 +233,12 @@ graph TD
     A --> C[Content Area]
     A --> D[Status Bar]
     B --> E[Plugin Buttons]
-    E --> F[Word Counter]
-    E --> G[Timestamp]
-    E --> H[Divider]
+    E --> F[word-counter]
+    E --> G[timestamp]
+    E --> H[custom-plugin]
     A --> I[Plugin Init Hooks]
-    I --> J["auto-capitalize ​#8594; addEventListener"]
+    I --> J[auto-capitalize → addEventListener]
+    I --> K[char-limit → addEventListener]
 ```
 
 ---
@@ -189,21 +246,26 @@ graph TD
 ## 🔒 Best Practices
 
 > [!TIP]
-> Follow these guidelines for reliable plugins:
+> Follow these guidelines for reliable, maintainable plugins:
 
-1. **Use unique names** — prefix with your project name if needed (e.g., `myapp-timestamp`)
-2. **Keep actions focused** — one plugin, one responsibility
-3. **Don't modify `contentArea` directly in `init`** — use editor API methods when possible
-4. **Test with built-in themes** — ensure your plugin UI works in Light, Dark, Blue, and Dark Blue modes
-5. **Handle edge cases** — check for empty selection before operating on it
+1. **Use unique names** — prefix with your project name to avoid collisions (e.g., `myapp-word-counter`)
+2. **One plugin, one responsibility** — keep actions focused and simple
+3. **Prefer editor API methods** — use `editor.insertHTML()`, `editor.setContent()`, etc. over manipulating `contentArea` directly
+4. **Test with all 4 themes** — ensure your plugin's UI looks correct in Light, Dark, Blue, and Dark Blue
+5. **Handle empty selections** — check `editor.isEmpty()` or selection state before operating
+6. **Clean up in destroy** — if your `init` adds event listeners outside the editor, remove them when needed
+7. **Don't block the main thread** — for heavy operations in `action`, use `setTimeout` or async patterns
 
 ---
 
 ## 🔗 Related Pages
 
-- **[⚙️ Configuration](Configuration)** — Editor configuration options
-- **[🔧 Toolbar Reference](Toolbar-Reference)** — Built-in toolbar buttons
-- **[🧩 Advanced Features](Advanced-Features)** — Tables, images, themes
+| | |
+|---|---|
+| [⚙️ Configuration](Configuration) | Editor configuration & toolbar array |
+| [🔧 Toolbar Reference](Toolbar-Reference) | Built-in toolbar button identifiers |
+| [📋 API Reference](API-Reference) | `insertHTML`, `setContent`, `getContent` and all other methods |
+| [🧩 Advanced Features](Advanced-Features) | Tables, images, themes, autosave |
 
 ---
 

@@ -1,46 +1,100 @@
 <div align="center">
 
-# 🖊️ Neiki's Editor Wiki
-
-**Lightweight WYSIWYG Rich Text Editor**
-*Zero dependencies · 30+ tools · Light, Dark, Blue & Dark Blue themes*
-
-[![Version](https://img.shields.io/badge/Version-3.0.1-2563EB?style=for-the-badge&logo=semantic-release&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor)
-[![License](https://img.shields.io/badge/License-AGPLv3-2563EB?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=000F15&logoWidth=20)](https://github.com/neikiri/neiki-editor/blob/main/LICENSE)
+<img src="https://raw.githubusercontent.com/neikiri/neiki-editor/main/logo.png" alt="Neiki's Editor" width="360">
 
 </div>
+
+<h1 align="center">Neiki's Editor Documentation</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E" alt="JavaScript">
+  <img src="https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
+  <img src="https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/css-%23663399.svg?style=for-the-badge&logo=css&logoColor=white" alt="CSS">
+  <br>
+  <img src="https://img.shields.io/badge/License-AGPL--3.0-2563EB?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=000F15&logoWidth=20" alt="License">
+  <img src="https://img.shields.io/badge/Version-3.0.1-2563EB?style=for-the-badge&logo=semantic-release&logoColor=white&labelColor=000F15&logoWidth=20" alt="Version">
+</p>
+
+<p align="center">
+  <b>Lightweight WYSIWYG Rich Text Editor</b><br>
+  <i>Easy to integrate, fully customizable, zero dependencies.</i>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Features-30%2B%20Tools-3b82f6?style=flat&labelColor=383C43" />
+  <img src="https://img.shields.io/badge/Themes-Light%20%26%20Dark-8b5cf6?style=flat&labelColor=383C43" />
+  <img src="https://img.shields.io/badge/Setup-Zero%20Config-22c55e?style=flat&labelColor=383C43" />
+  <img src="https://img.shields.io/badge/Size-Lightweight-f97316?style=flat&labelColor=383C43" />
+</p>
 
 ---
 
 ## 👋 Welcome
 
-Welcome to the official **Neiki's Editor** documentation wiki! Here you'll find everything you need to install, configure, extend, and integrate the editor into your projects.
+Welcome to the official **Neiki's Editor** documentation. This wiki covers everything from a 2-minute quick start to advanced plugin development, full API reference, and framework integrations.
 
 > [!TIP]
-> New to Neiki's Editor? Start with the **[Getting Started](Getting-Started)** guide — you'll have a working editor in under 2 minutes.
+> **New here?** Jump straight to [🚀 Getting Started](Getting-Started) — you'll have a working editor on your page in under 2 minutes.
 
 ---
 
-## 📖 Wiki Pages
+## 📚 Documentation Pages
 
-| Page | Description |
-|------|-------------|
-| **[🚀 Getting Started](Getting-Started)** | Installation, CDN setup, and your first editor |
-| **[⚙️ Configuration](Configuration)** | All configuration options explained in detail |
-| **[🔧 Toolbar Reference](Toolbar-Reference)** | Complete list of 30+ toolbar buttons |
-| **[🔌 Plugin API](Plugin-API)** | Build custom plugins and extend the editor |
-| **[🔗 Integration Guide](Integration-Guide)** | PHP, Vue.js, React, and AJAX examples |
-| **[🧩 Advanced Features](Advanced-Features)** | Tables, images, themes, find & replace, and more |
+<table>
+<tr>
+<td width="50%">
+
+### 🟦 Start Here
+| | |
+|---|---|
+| [🚀 Getting Started](Getting-Started) | Install, initialize, first steps |
+| [⚙️ Configuration](Configuration) | All options with examples |
+| [🔧 Toolbar Reference](Toolbar-Reference) | Every toolbar button explained |
+
+</td>
+<td width="50%">
+
+### 🟩 Build & Extend
+| | |
+|---|---|
+| [🔌 Plugin API](Plugin-API) | Create custom toolbar extensions |
+| [🔗 Integration Guide](Integration-Guide) | PHP, Vue, React, Laravel |
+| [📋 API Reference](API-Reference) | All methods & callbacks |
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 🟨 Deep Dives
+| | |
+|---|---|
+| [🧩 Advanced Features](Advanced-Features) | Tables, images, video, i18n |
+| [🎨 Themes & Styling](Themes-and-Styling) | Theming, CSS customization |
+| [🔒 Security](Security) | Sanitization, XSS protection |
+
+</td>
+<td width="50%">
+
+### 🟥 Project
+| | |
+|---|---|
+| [📋 Changelog](Changelog) | Version history & release notes |
+
+</td>
+</tr>
+</table>
 
 ---
 
-## ⚡ Quick Start
+## ⚡ 30-Second Quick Start
 
 ```html
-<!-- 1. Include assets (always latest version) -->
+<!-- 1. Include (CSS auto-bundled) -->
 <script src="https://cdn.neikiri.dev/neiki-editor/neiki-editor.min.js"></script>
 
-<!-- 2. Create a textarea -->
+<!-- 2. Add a textarea -->
 <textarea id="editor"></textarea>
 
 <!-- 3. Initialize -->
@@ -50,30 +104,31 @@ Welcome to the official **Neiki's Editor** documentation wiki! Here you'll find 
 ```
 
 > [!NOTE]
-> That's it — **zero config** required. The editor replaces the `<textarea>` with a full-featured WYSIWYG editor automatically.
+> Zero config required. The `<textarea>` is replaced by a full-featured WYSIWYG editor automatically.
 
 ---
 
-## 🌟 Key Features
+## ✨ Feature Highlights
 
 <table>
 <tr>
 <td width="50%">
 
-### ✍️ Rich Text Editing
+### ✍️ Rich Text
 - Bold, italic, underline, strikethrough
-- Headings (H1–H6), font size, font family
-- Text & background colors
-- Subscript, superscript
+- Headings H1–H6, font size widget, font family
+- Text & background color pickers (palette + hex)
+- Subscript, superscript, inline code, code blocks
+- Remove formatting
 
 </td>
 <td width="50%">
 
-### 📊 Advanced Content
-- Table creation with context menu & column resize
-- Image upload (URL, file, drag & drop) with resize handles
+### 📊 Content Blocks
+- Tables — context menu, column resize, merge/split cells
+- Images — URL, file upload, drag & drop, clipboard paste, resize handles
+- Video — URL or file upload with `videoUploadHandler`
 - Block drag & drop reordering with grip handles
-- Emoji & special characters pickers
 - Blockquotes, horizontal rules, lists
 
 </td>
@@ -81,22 +136,22 @@ Welcome to the official **Neiki's Editor** documentation wiki! Here you'll find 
 <tr>
 <td width="50%">
 
-### 🎨 Themes & UI
-- Light, Dark, Blue, and Dark Blue themes with toggle
-- Localization (English, Czech)
-- Floating toolbar on text selection (with move block buttons)
+### 🎨 UI & Themes
+- **4 built-in themes:** Light, Dark, Blue, Dark Blue
+- Floating toolbar on text selection
 - Fullscreen editing mode
-- Status bar (word count, block type)
+- Status bar (word count, character count, block type)
+- Autosave with `localStorage`
 
 </td>
 <td width="50%">
 
-### 🔌 Developer Friendly
-- Zero dependencies
-- Plugin API for custom extensions
-- PHP integration helper included
-- Vue.js & React compatible
-- Save, Preview, Download, Print built-in
+### 🔌 Developer
+- **Zero dependencies** — single file drop-in
+- Plugin API for custom toolbar buttons
+- PHP integration helper with sanitization
+- Vue 2/3 & React compatible
+- 8 built-in UI languages (en, cs, zh, es, de, fr, pt, ja)
 
 </td>
 </tr>
@@ -107,7 +162,7 @@ Welcome to the official **Neiki's Editor** documentation wiki! Here you'll find 
 ## ⌨️ Keyboard Shortcuts
 
 | Shortcut | Action |
-|----------|--------|
+|---|---|
 | `Ctrl+B` | Bold |
 | `Ctrl+I` | Italic |
 | `Ctrl+U` | Underline |
@@ -115,23 +170,23 @@ Welcome to the official **Neiki's Editor** documentation wiki! Here you'll find 
 | `Ctrl+S` | Save (triggers `onSave` callback) |
 | `Ctrl+Z` | Undo |
 | `Ctrl+Y` / `Ctrl+Shift+Z` | Redo |
-| `Tab` | Indent |
-| `Shift+Tab` | Outdent |
+| `Tab` / `Shift+Tab` | Indent / Outdent |
 
 ---
 
 ## 🌐 Browser Support
 
-| Browser | Support |
-|---------|---------|
+| Browser | Supported |
+|---|---|
 | Chrome | ✅ Latest |
 | Firefox | ✅ Latest |
 | Safari | ✅ Latest |
 | Edge | ✅ Latest |
 | Opera | ✅ Latest |
+| Internet Explorer | ❌ Not supported |
 
 > [!IMPORTANT]
-> Neiki's Editor relies on `contentEditable` and `document.execCommand`, which are supported in all modern browsers. Internet Explorer is **not** supported.
+> Neiki's Editor uses `contentEditable` and standard DOM APIs. All modern browsers are supported. Internet Explorer is **not** supported.
 
 ---
 
@@ -140,33 +195,28 @@ Welcome to the official **Neiki's Editor** documentation wiki! Here you'll find 
 ```
 neiki-editor/
 ├── dist/
-│   ├── neiki-editor.min.js   # Minified editor + embedded CSS (recommended)
-│   ├── neiki-editor.min.css  # Minified styles
-│   ├── neiki-editor.js       # Editor core (unminified)
-│   └── neiki-editor.css      # Editor styles (unminified)
+│   ├── neiki-editor.min.js     # ← Use this (minified, CSS bundled)
+│   ├── neiki-editor.min.css
+│   ├── neiki-editor.js
+│   └── neiki-editor.css
 ├── demo/
-│   └── index.html            # Interactive demo page
-│   └── logo.png              # Demo logo
+│   └── index.html
 ├── php/
-│   └── neiki-editor.php      # PHP integration helper
-├── logo.png
-├── package.json
+│   └── neiki-editor.php        # PHP integration helper
 ├── README.md
-├── LICENSE
 ├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
-└── SECURITY.md
+├── LICENSE
+└── package.json
 ```
 
 ---
 
 ## 📄 License
 
-Neiki's Editor is released under the **GNU AGPLv3 License**. See [LICENSE](https://github.com/neikiri/neiki-editor/blob/main/LICENSE) for details.
+Released under the **[GNU AGPLv3 License](https://github.com/neikiri/neiki-editor/blob/main/LICENSE)**.
 
 ---
 
 <div align="center">
-  <sub>Made with ❤️ for the web community</sub>
+  <sub>Made with ❤️ · <a href="https://neikiri.dev/editor">Live Demo</a> · <a href="https://github.com/neikiri/neiki-editor">GitHub</a></sub>
 </div>
