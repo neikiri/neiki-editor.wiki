@@ -38,17 +38,19 @@ const editor = new NeikiEditor('#editor', {
 | `onReady` | `function\|null` | `null` | Callback fired once the editor is fully initialized |
 | `showHelp` | `boolean` | `true` | Show Help button in More menu (⋯) |
 | `imageUploadHandler` | `function\|null` | `null` | Async callback `(file) => Promise<url>` for uploading images to a server/CDN instead of base64 |
-| `custom_class` | `string\|null` | `null` | Custom CSS class appended to the editor content area alongside `neiki-content` |
+| `customClass` | `string\|null` | `null` | Custom CSS class appended to the editor content area alongside `neiki-content` |
 
 ---
 
-### `custom_class`
+### `customClass`
 
 Appends a custom CSS class to the editor content area element. The default `neiki-content` class is always present; your class is added alongside it.
 
+> **Note:** The old `custom_class` name is still accepted for backward compatibility.
+
 ```javascript
 new NeikiEditor('#editor', {
-    custom_class: 'custom-content'
+    customClass: 'custom-content'
 });
 ```
 
@@ -242,7 +244,7 @@ new NeikiEditor('#editor', {
 ```javascript
 [
     'viewCode', 'undo', 'redo', 'findReplace', '|',
-    'bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'removeFormat', '|',
+    'bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'code', 'removeFormat', '|',
     'heading', 'fontFamily', 'fontSize', '|',
     'foreColor', 'backColor', '|',
     'alignLeft', 'alignCenter', 'alignRight', 'alignJustify', '|',
@@ -377,7 +379,7 @@ const editor = new NeikiEditor('#editor', {
         console.log('Save triggered');
     },
     onReady: function(editor) {
-        console.log("Neiki's Editor v2.9.5 initialized");
+        console.log("Neiki's Editor v2.10.1 initialized");
     },
     showHelp: true,
     imageUploadHandler: null, // set to async (file) => url for server uploads
