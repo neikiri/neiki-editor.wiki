@@ -49,7 +49,7 @@ Tables are rendered with default styling provided by `neiki-editor.css`:
 - Bordered cells with subtle grid lines
 - Header row with distinct background color
 - Responsive width (100% of editor)
-- Both Light and Dark theme compatible
+- Compatible with all built-in themes
 
 ---
 
@@ -107,6 +107,8 @@ Drag one or more image files directly into the editor content area. The editor a
 > [!NOTE]
 > Multiple files dropped at once will each be inserted sequentially.
 
+Selected text can also be dragged to a new position inside the editor. Text, image, and video drags share the same insertion indicator so the drop position is visible before release.
+
 ### 4. Clipboard Paste
 
 Copy an image to your clipboard (e.g. screenshot, right-click → Copy Image) and paste it directly into the editor with **Ctrl+V**.
@@ -143,6 +145,26 @@ The floating text-formatting toolbar is automatically hidden when an image is se
 
 ---
 
+## 🎬 Videos
+
+Use **Insert → Video** to add videos by URL, from a local file, or by dragging a video file into the editor. Without `videoUploadHandler`, selected video files are converted to base64 and embedded in the HTML. With `videoUploadHandler`, the file is uploaded through your callback and the returned URL is inserted.
+
+```javascript
+new NeikiEditor('#editor', {
+    videoUploadHandler: async (file) => {
+        const formData = new FormData();
+        formData.append('video', file);
+        const response = await fetch('/api/upload-video', { method: 'POST', body: formData });
+        const data = await response.json();
+        return data.url;
+    }
+});
+```
+
+Inserted videos render as `<video controls>`, are preserved by the sanitizer, and can be resized or repositioned like images.
+
+---
+
 ## 🎨 Themes
 
 ### Light Theme (Default)
@@ -152,6 +174,14 @@ Clean white background with dark text. Standard for most use cases.
 ### Dark Theme
 
 Dark background with light text. Easy on the eyes for extended editing sessions.
+
+### Blue Theme
+
+A bright blue interface with a white editing canvas.
+
+### Dark Blue Theme
+
+A deep blue interface for low-light editing with blue accents.
 
 ### Setting the Theme
 
@@ -171,13 +201,15 @@ editor.toggleTheme();
 
 **Via the More menu (⋯):**
 
-The default toolbar includes `'moreMenu'` which contains a **Toggle Theme** item. The icon shows a ☀️ sun in light mode and a 🌙 moon in dark mode.
+The default toolbar includes `'moreMenu'` which contains a **Change theme** select for Light, Dark, Blue, and Dark Blue.
 
 **Set a specific theme:**
 
 ```javascript
 editor.setTheme('dark');
 editor.setTheme('light');
+editor.setTheme('blue');
+editor.setTheme('dark-blue');
 ```
 
 ### Theme Persistence
@@ -419,7 +451,7 @@ editor.enable();                        // Enable editing
 editor.disable();                       // Disable editing (read-only)
 editor.destroy();                       // Remove editor, restore textarea
 editor.toggleFullscreen();              // Toggle fullscreen
-editor.toggleTheme();                   // Toggle light/dark
+editor.toggleTheme();                   // Cycle through built-in themes
 editor.setTheme('dark');                // Set specific theme
 editor.triggerSave();                   // Trigger onSave callback
 editor.previewContent();                // Open preview modal
