@@ -194,7 +194,7 @@ graph TD
 1. **Use unique names** — prefix with your project name if needed (e.g., `myapp-timestamp`)
 2. **Keep actions focused** — one plugin, one responsibility
 3. **Don't modify `contentArea` directly in `init`** — use editor API methods when possible
-4. **Test with both themes** — ensure your plugin UI works in Light and Dark mode
+4. **Test with built-in themes** — ensure your plugin UI works in Light, Dark, Blue, and Dark Blue modes
 5. **Handle edge cases** — check for empty selection before operating on it
 
 ---
