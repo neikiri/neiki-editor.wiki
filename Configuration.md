@@ -27,7 +27,7 @@ const editor = new NeikiEditor('#editor', {
 | `autofocus` | `boolean` | `false` | Automatically focus the editor on initialization |
 | `spellcheck` | `boolean` | `true` | Enable browser spellcheck |
 | `readonly` | `boolean` | `false` | Make editor read-only (content is visible but not editable) |
-| `theme` | `string` | `'light'` | Initial theme — `'light'` or `'dark'` |
+| `theme` | `string` | `'light'` | Initial theme — `'light'`, `'dark'`, `'blue'`, or `'dark-blue'` |
 | `language` | `string` | `'en'` | UI language — `en`, `cs`, `zh`, `es`, `de`, `fr`, `pt`, `ja` |
 | `autosaveKey` | `string\|null` | `null` | Custom `localStorage` scope for autosave content and enabled state |
 | `toolbar` | `array` | *(see below)* | Array of toolbar button identifiers |
@@ -38,6 +38,7 @@ const editor = new NeikiEditor('#editor', {
 | `onReady` | `function\|null` | `null` | Callback fired once the editor is fully initialized |
 | `showHelp` | `boolean` | `true` | Show Help button in More menu (⋯) |
 | `imageUploadHandler` | `function\|null` | `null` | Async callback `(file) => Promise<url>` for uploading images to a server/CDN instead of base64 |
+| `videoUploadHandler` | `function\|null` | `null` | Async callback `(file) => Promise<url>` for uploading videos to a server/CDN instead of base64 |
 | `customClass` | `string\|null` | `null` | Custom CSS class appended to the editor content area alongside `neiki-content` |
 
 ---
@@ -103,13 +104,15 @@ new NeikiEditor('#editor', {
 
 ### `theme`
 
-Set the initial color theme. The user can toggle themes at runtime using the `themeToggle` toolbar button.
+Set the initial color theme. The user can change themes at runtime using the Change theme select in the More menu, or by adding `themeToggle` as a standalone toolbar select.
 
 ```javascript
 new NeikiEditor('#editor', {
     theme: 'dark'
 });
 ```
+
+Available themes are `light`, `dark`, `blue`, and `dark-blue`.
 
 The chosen theme persists across page reloads via `localStorage`.
 
@@ -223,6 +226,26 @@ When `imageUploadHandler` is `null` (default):
 
 ---
 
+### `videoUploadHandler`
+
+An async function that receives a video `File` object and returns a `Promise<string>` resolving to the video URL. When provided, Insert > Video file uploads use this handler instead of embedding base64 data.
+
+```javascript
+new NeikiEditor('#editor', {
+    videoUploadHandler: async (file) => {
+        const formData = new FormData();
+        formData.append('video', file);
+        const response = await fetch('/api/upload-video', { method: 'POST', body: formData });
+        const data = await response.json();
+        return data.url;
+    }
+});
+```
+
+When `videoUploadHandler` is `null` (default), selected videos are converted to base64 and inserted as `<video controls>`.
+
+---
+
 ### `toolbar`
 
 An array defining which buttons appear in the toolbar and in what order. Use `'|'` as a visual separator.
@@ -255,10 +278,10 @@ new NeikiEditor('#editor', {
 ]
 ```
 
-The `insertDropdown` item consolidates Link, Image, Table, Emoji, and Symbol into a single dropdown button. The `moreMenu` item provides Save, Preview, Download, Print, Autosave, Clear all, Toggle Theme, Fullscreen, and Help in a dropdown pushed to the right edge of the toolbar.
+The `insertDropdown` item consolidates Link, Image, Video, Table, Emoji, and Symbol into a single dropdown button. The `moreMenu` item provides Save, Preview, Download, Print, Autosave, Clear all, Change theme, Fullscreen, and Help in a dropdown pushed to the right edge of the toolbar.
 
 > [!NOTE]
-> You can still use standalone toolbar items like `link`, `image`, `table`, `emoji`, `specialChars`, `fullscreen`, `themeToggle`, `autosave`, `print` directly in the toolbar array if you prefer individual buttons.
+> You can still use standalone toolbar items like `link`, `image`, `video`, `table`, `emoji`, `specialChars`, `fullscreen`, `themeToggle`, `autosave`, `print` directly in the toolbar array if you prefer individual buttons.
 
 For a complete list of all buttons, see **[Toolbar Reference](Toolbar-Reference)**.
 
@@ -379,10 +402,11 @@ const editor = new NeikiEditor('#editor', {
         console.log('Save triggered');
     },
     onReady: function(editor) {
-        console.log("Neiki's Editor v2.10.1 initialized");
+        console.log("Neiki's Editor v3.0.1 initialized");
     },
     showHelp: true,
     imageUploadHandler: null, // set to async (file) => url for server uploads
+    videoUploadHandler: null, // set to async (file) => url for video uploads
     custom_class: null // optional custom CSS class for the content area
 });
 ```
