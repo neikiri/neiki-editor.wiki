@@ -33,6 +33,7 @@ Basic text formatting commands.
 | `strikethrough` | ~~S~~ | Toggle strikethrough | — |
 | `subscript` | X₂ | Toggle subscript | — |
 | `superscript` | X² | Toggle superscript | — |
+| `code` | `</>` | Toggle code formatting — inline `<code>` or `<pre><code>` block | — |
 | `removeFormat` | T̸ | Remove all formatting from selection | — |
 
 > [!NOTE]
@@ -247,7 +248,7 @@ The default toolbar configuration includes all available features:
 new NeikiEditor('#editor', {
     toolbar: [
         'viewCode', 'undo', 'redo', 'findReplace', '|',
-        'bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'removeFormat', '|',
+        'bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'code', 'removeFormat', '|',
         'heading', 'fontFamily', 'fontSize', '|',
         'foreColor', 'backColor', '|',
         'alignLeft', 'alignCenter', 'alignRight', 'alignJustify', '|',
