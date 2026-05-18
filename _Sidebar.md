@@ -22,4 +22,4 @@
 
 ---
 
-<sub>v2.10.1 · [GNU AGPLv3 License](https://github.com/neikiri/neiki-editor/blob/main/LICENSE)</sub>
+<sub>v3.0.1 · [GNU AGPLv3 License](https://github.com/neikiri/neiki-editor/blob/main/LICENSE)</sub>
