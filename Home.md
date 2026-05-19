@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/neikiri/neiki-editor/main/logo.png" alt="Neiki's Editor" width="360">
+<img src="https://raw.githubusercontent.com/neikiri/neiki-editor/main/assets/logo.png" alt="Neiki's Editor" width="360">
 
 </div>
 
