@@ -120,7 +120,7 @@ Notable security fixes in Neiki's Editor:
 
 | Version | Fix |
 |---|---|
-| **3.0.1** | Fixed polynomial regex risk in HTML code view — replaced with deterministic linear scan |
+| **3.0.2** | Fixed polynomial regex risk in HTML code view — replaced with deterministic linear scan |
 | **2.10.1** | Fixed XSS vulnerability in sanitizer's entity decoding — replaced `innerHTML`-based decoding with safe regex approach |
 | **2.9.3** | Hardened autosave HTML sanitization; fixed unsafe modal value interpolation for link/image dialogs; guarded against prototype pollution (`__proto__`, `constructor`) |
 | **2.9.4** | Reworked autosave storage key normalization to avoid polynomial regex on uncontrolled input; updated HTML sanitization parsing to avoid `DOMParser.parseFromString` |
