@@ -4,7 +4,7 @@
 
 ---
 
-## [3.0.2] — Security Fix
+## [3.0.3] — Security Fix
 
 - Fixed a polynomial regular expression risk in the HTML code view formatter by replacing the regex tokenizer with a deterministic linear scan
 
