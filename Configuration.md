@@ -27,7 +27,7 @@ const editor = new NeikiEditor('#editor', {
 | `autofocus` | `boolean` | `false` | Automatically focus the editor on initialization |
 | `spellcheck` | `boolean` | `true` | Enable browser spellcheck |
 | `readonly` | `boolean` | `false` | Make editor read-only (visible but not editable) |
-| `theme` | `string` | `'light'` | Initial theme: `'light'`, `'dark'`, `'blue'`, `'dark-blue'` |
+| `theme` | `string` | `'light'` | Initial theme: `'light'`, `'dark'`, `'blue'`, `'dark-blue'`, `'midnight'` |
 | `language` | `string` | `'en'` | UI language: `en`, `cs`, `zh`, `es`, `de`, `fr`, `pt`, `ja` |
 | `autosaveKey` | `string\|null` | `null` | Custom `localStorage` scope for autosave isolation |
 | `toolbar` | `array` | *(default set)* | Array of toolbar button identifiers |
@@ -80,7 +80,7 @@ Set the initial color theme. The user can change themes at runtime via the More 
 
 ```javascript
 new NeikiEditor('#editor', {
-    theme: 'dark'   // 'light' | 'dark' | 'blue' | 'dark-blue'
+    theme: 'dark'   // 'light' | 'dark' | 'blue' | 'dark-blue' | 'midnight'
 });
 ```
 

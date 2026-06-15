@@ -6,7 +6,7 @@
 
 ## 🎨 Built-in Themes
 
-Neiki's Editor ships with four themes:
+Neiki's Editor ships with five themes:
 
 | Theme | Identifier | Description |
 |---|---|---|
@@ -14,6 +14,7 @@ Neiki's Editor ships with four themes:
 | **Dark** | `'dark'` | Dark background, light text. |
 | **Blue** | `'blue'` | Bright blue toolbar, white canvas. |
 | **Dark Blue** | `'dark-blue'` | Deep blue toolbar, blue accents. |
+| **Midnight** | `'midnight'` | Near-black background, purple-pink accents. |
 
 ---
 
@@ -35,9 +36,10 @@ editor.setTheme('light');
 editor.setTheme('dark');
 editor.setTheme('blue');
 editor.setTheme('dark-blue');
+editor.setTheme('midnight');
 
 // Cycle to the next theme
-editor.toggleTheme();   // light → dark → blue → dark-blue → light
+editor.toggleTheme();   // light → dark → blue → dark-blue → midnight → light
 ```
 
 ### Via the More menu

@@ -4,7 +4,25 @@
 
 ---
 
-## [3.0.3] — Security Fix
+## [3.1.0]
+- Added new built-in theme: `midnight` — deep black editor background (`#0a0a10`), slightly lighter toolbar (`#111118`), and purple-pink accent color (`#c084fc`)
+- Added `theme.midnight` translation key to all 8 built-in languages (en, cs, zh, es, de, fr, pt, ja)
+
+---
+
+## [3.0.3]
+- Fixed empty editor submitting `<p><br></p>` instead of a blank value — `getContent()` now returns an empty string when the editor contains only the default empty block inserted by the browser
+
+---
+
+## [3.0.2]
+- Hid the left-side block drag grip on touch and coarse-pointer devices, relying on the existing move up/down toolbar buttons for precise block repositioning
+- Fixed blockquote toggling when the quote contains a nested `<p>` by unwrapping the active `<blockquote>` instead of formatting the inner paragraph
+- Added missing i18n keys for the Insert Video toolbar item, dropdown item, modal labels, upload states, and validation messages across all built-in languages
+
+---
+
+## [3.0.1] — Security Fix
 
 - Fixed a polynomial regular expression risk in the HTML code view formatter by replacing the regex tokenizer with a deterministic linear scan
 
