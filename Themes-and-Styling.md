@@ -6,7 +6,7 @@
 
 ## 🎨 Built-in Themes
 
-Neiki's Editor ships with five themes:
+Neiki's Editor ships with six themes:
 
 | Theme | Identifier | Description |
 |---|---|---|
@@ -15,6 +15,7 @@ Neiki's Editor ships with five themes:
 | **Blue** | `'blue'` | Bright blue toolbar, white canvas. |
 | **Dark Blue** | `'dark-blue'` | Deep blue toolbar, blue accents. |
 | **Midnight** | `'midnight'` | Near-black background, purple-pink accents. |
+| **Void** | `'void'` | Dark purple cyberpunk theme with neon-purple glow accents. |
 
 ---
 
@@ -37,9 +38,10 @@ editor.setTheme('dark');
 editor.setTheme('blue');
 editor.setTheme('dark-blue');
 editor.setTheme('midnight');
+editor.setTheme('void');
 
 // Cycle to the next theme
-editor.toggleTheme();   // light → dark → blue → dark-blue → midnight → light
+editor.toggleTheme();   // light → dark → blue → dark-blue → midnight → void → light
 ```
 
 ### Via the More menu

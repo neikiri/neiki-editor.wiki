@@ -27,8 +27,9 @@ const editor = new NeikiEditor('#editor', {
 | `autofocus` | `boolean` | `false` | Automatically focus the editor on initialization |
 | `spellcheck` | `boolean` | `true` | Enable browser spellcheck |
 | `readonly` | `boolean` | `false` | Make editor read-only (visible but not editable) |
-| `theme` | `string` | `'light'` | Initial theme: `'light'`, `'dark'`, `'blue'`, `'dark-blue'`, `'midnight'` |
+| `theme` | `string` | `'light'` | Initial theme: `'light'`, `'dark'`, `'blue'`, `'dark-blue'`, `'midnight'`, `'void'` |
 | `language` | `string` | `'en'` | UI language: `en`, `cs`, `zh`, `es`, `de`, `fr`, `pt`, `ja` |
+| `contextMenu` | `boolean` | `true` | Enable the custom right-click context menu. Set to `false` to use the browser's native menu instead |
 | `autosaveKey` | `string\|null` | `null` | Custom `localStorage` scope for autosave isolation |
 | `toolbar` | `array` | *(default set)* | Array of toolbar button identifiers |
 | `customClass` | `string\|null` | `null` | Extra CSS class appended to the content area |
@@ -80,12 +81,24 @@ Set the initial color theme. The user can change themes at runtime via the More 
 
 ```javascript
 new NeikiEditor('#editor', {
-    theme: 'dark'   // 'light' | 'dark' | 'blue' | 'dark-blue' | 'midnight'
+    theme: 'dark'   // 'light' | 'dark' | 'blue' | 'dark-blue' | 'midnight' | 'void'
 });
 ```
 
 > [!IMPORTANT]
 > If the user has previously toggled the theme, the persisted `localStorage` value overrides this config option. User preference is always respected. See [Themes & Styling](Themes-and-Styling) for details.
+
+---
+
+### `contextMenu`
+
+Enable or disable the custom right-click context menu in the content area (Undo, Redo, Cut, Copy, Paste, Paste as Plain Text, Select All, Remove Formatting). When set to `false`, the browser's native context menu is shown instead.
+
+```javascript
+new NeikiEditor('#editor', {
+    contextMenu: false
+});
+```
 
 ---
 
