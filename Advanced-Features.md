@@ -48,7 +48,7 @@ Tables are rendered with default styles from `neiki-editor.css`:
 - Bordered cells with subtle grid lines
 - Header row with distinct background color
 - Responsive 100% width
-- Compatible with all 4 built-in themes
+- Compatible with all 7 built-in themes
 
 ---
 
@@ -140,7 +140,7 @@ Inserted videos render as `<video controls>` elements. They can be resized and r
 
 ## 🎨 Themes
 
-Four built-in themes:
+Seven built-in themes:
 
 | Theme | Key | Description |
 |---|---|---|
@@ -148,6 +148,9 @@ Four built-in themes:
 | Dark | `'dark'` | Dark background, light text. Easy on the eyes. |
 | Blue | `'blue'` | Bright blue interface, white canvas. |
 | Dark Blue | `'dark-blue'` | Deep blue interface, blue accents. |
+| Midnight | `'midnight'` | Near-black background, purple-pink accents. |
+| Void | `'void'` | Dark purple cyberpunk theme with neon-purple glow accents. |
+| Autumn | `'autumn'` | Warm retro theme with a brown background and orange accents. |
 
 ### Setting the Theme
 
@@ -159,7 +162,7 @@ new NeikiEditor('#editor', { theme: 'dark' });
 **Programmatically:**
 ```javascript
 editor.setTheme('dark-blue');
-editor.toggleTheme();   // cycle: light → dark → blue → dark-blue → light
+editor.toggleTheme();   // cycle: light → dark → blue → dark-blue → midnight → void → autumn → light
 ```
 
 **Via the More menu (⋯):** The Change theme select lets users pick any theme.

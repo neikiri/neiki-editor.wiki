@@ -251,7 +251,7 @@ graph TD
 1. **Use unique names** — prefix with your project name to avoid collisions (e.g., `myapp-word-counter`)
 2. **One plugin, one responsibility** — keep actions focused and simple
 3. **Prefer editor API methods** — use `editor.insertHTML()`, `editor.setContent()`, etc. over manipulating `contentArea` directly
-4. **Test with all 4 themes** — ensure your plugin's UI looks correct in Light, Dark, Blue, and Dark Blue
+4. **Test with all 7 themes** — ensure your plugin's UI looks correct in Light, Dark, Blue, Dark Blue, Midnight, Void, and Autumn
 5. **Handle empty selections** — check `editor.isEmpty()` or selection state before operating
 6. **Clean up in destroy** — if your `init` adds event listeners outside the editor, remove them when needed
 7. **Don't block the main thread** — for heavy operations in `action`, use `setTimeout` or async patterns

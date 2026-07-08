@@ -137,7 +137,7 @@ Welcome to the official **Neiki's Editor** documentation. This wiki covers every
 <td width="50%">
 
 ### 🎨 UI & Themes
-- **4 built-in themes:** Light, Dark, Blue, Dark Blue
+- **7 built-in themes:** Light, Dark, Blue, Dark Blue, Midnight, Void, Autumn
 - Floating toolbar on text selection
 - Fullscreen editing mode
 - Status bar (word count, character count, block type)
