@@ -188,7 +188,7 @@ The `moreMenu` button renders a **⋯** at the right edge of the toolbar. It con
 | **Print** | Opens the browser's print dialog |
 | **Autosave** | Toggle autosave to `localStorage` |
 | **Clear all** | Clear all content (styled red — destructive) |
-| **Change theme** | Select Light, Dark, Blue, Dark Blue, Midnight, Void, or Autumn |
+| **Change theme** | Select Light, Dark, Blue, Dark Blue, Midnight, Void, Autumn, or Dracula |
 | **Fullscreen** | Toggle fullscreen editing mode |
 | **Help** | Show help modal (author, version, GitHub link) |
 

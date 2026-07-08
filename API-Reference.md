@@ -241,7 +241,7 @@ editor.downloadContent();
 
 ### `toggleTheme()`
 
-Cycle to the next built-in theme (Light → Dark → Blue → Dark Blue → Midnight → Void → Autumn → Light → ...).
+Cycle to the next built-in theme (Light → Dark → Blue → Dark Blue → Midnight → Void → Autumn → Dracula → Light → ...).
 
 ```javascript
 editor.toggleTheme();
@@ -254,13 +254,14 @@ editor.toggleTheme();
 Set a specific theme by name.
 
 ```javascript
-editor.setTheme('dark');       // 'light' | 'dark' | 'blue' | 'dark-blue' | 'midnight' | 'void' | 'autumn'
+editor.setTheme('dark');       // 'light' | 'dark' | 'blue' | 'dark-blue' | 'midnight' | 'void' | 'autumn' | 'dracula'
 editor.setTheme('light');
 editor.setTheme('blue');
 editor.setTheme('dark-blue');
 editor.setTheme('midnight');
 editor.setTheme('void');
 editor.setTheme('autumn');
+editor.setTheme('dracula');
 ```
 
 > [!NOTE]

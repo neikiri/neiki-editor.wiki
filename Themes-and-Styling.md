@@ -6,7 +6,7 @@
 
 ## 🎨 Built-in Themes
 
-Neiki's Editor ships with seven themes:
+Neiki's Editor ships with eight themes:
 
 | Theme | Identifier | Description |
 |---|---|---|
@@ -17,6 +17,7 @@ Neiki's Editor ships with seven themes:
 | **Midnight** | `'midnight'` | Near-black background, purple-pink accents. |
 | **Void** | `'void'` | Dark purple cyberpunk theme with neon-purple glow accents. |
 | **Autumn** | `'autumn'` | Warm retro theme with a brown background and orange accents. |
+| **Dracula** | `'dracula'` | The official [Dracula theme](https://draculatheme.com) palette — dark purple-blue background with pink, purple, green, and yellow accents. |
 
 ---
 
@@ -41,9 +42,10 @@ editor.setTheme('dark-blue');
 editor.setTheme('midnight');
 editor.setTheme('void');
 editor.setTheme('autumn');
+editor.setTheme('dracula');
 
 // Cycle to the next theme
-editor.toggleTheme();   // light → dark → blue → dark-blue → midnight → void → autumn → light
+editor.toggleTheme();   // light → dark → blue → dark-blue → midnight → void → autumn → dracula → light
 ```
 
 ### Via the More menu
