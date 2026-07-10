@@ -284,6 +284,24 @@ new NeikiEditor('#editor', {
 });
 ```
 
+### Cleaning Saved Data
+
+Use the instance methods when you want to clear data for the current editor scope:
+
+```javascript
+editor.clearAutosaveStorage();              // removes autosave_enabled and autosave_content
+editor.removeStorage('autosave_content');   // removes one scoped key
+editor.removeStorageByPrefix('autosave_');  // removes scoped keys matching a prefix
+```
+
+Use the static methods when you need to clean up full `localStorage` keys directly, including older or orphaned autosave entries:
+
+```javascript
+NeikiEditor.removeStorageKey('neiki_autosave_article-42_autosave_content');
+NeikiEditor.removeStorageByPrefix('neiki_autosave_');
+NeikiEditor.clearAutosaveStorage();         // shortcut for the default autosave prefix
+```
+
 > [!CAUTION]
 > Autosave is designed for **development and draft recovery**. For production, use `onSave` or `onChange` callbacks to save to your backend:
 > ```javascript

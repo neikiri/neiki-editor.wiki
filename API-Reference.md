@@ -237,6 +237,38 @@ editor.downloadContent();
 
 ---
 
+## Storage Cleanup Methods
+
+### `clearAutosaveStorage()`
+
+Remove the current editor's autosave state and saved autosave content from `localStorage`.
+
+```javascript
+editor.clearAutosaveStorage();
+```
+
+---
+
+### `removeStorage(key)`
+
+Remove one storage key from the current editor scope.
+
+```javascript
+editor.removeStorage('autosave_content');
+```
+
+---
+
+### `removeStorageByPrefix(prefix)`
+
+Remove all keys from the current editor scope that match a prefix. Returns the number of removed keys.
+
+```javascript
+const removed = editor.removeStorageByPrefix('autosave_');
+```
+
+---
+
 ## 🎨 Theme Methods
 
 ### `toggleTheme()`
@@ -312,6 +344,41 @@ Returns an array of all currently registered plugins.
 ```javascript
 const plugins = NeikiEditor.getPlugins();
 plugins.forEach(p => console.log(p.name));
+```
+
+---
+
+## Static Storage Cleanup Methods
+
+These are called on the `NeikiEditor` class and work with full `localStorage` keys.
+
+### `NeikiEditor.removeStorageKey(key)`
+
+Remove one exact `localStorage` key.
+
+```javascript
+NeikiEditor.removeStorageKey('neiki_autosave_article-42_autosave_content');
+```
+
+---
+
+### `NeikiEditor.removeStorageByPrefix(prefix)`
+
+Remove all `localStorage` keys that start with the provided prefix. Returns the number of removed keys.
+
+```javascript
+const removed = NeikiEditor.removeStorageByPrefix('neiki_autosave_');
+```
+
+---
+
+### `NeikiEditor.clearAutosaveStorage(prefix)`
+
+Remove autosave keys by prefix. Defaults to `neiki_autosave_`, which clears all Neiki autosave scopes on the current origin.
+
+```javascript
+NeikiEditor.clearAutosaveStorage();
+NeikiEditor.clearAutosaveStorage('neiki_autosave_article-42_');
 ```
 
 ---
@@ -408,6 +475,9 @@ editor.toggleFullscreen()
 editor.triggerSave()           // trigger onSave
 editor.previewContent()        // open preview modal
 editor.downloadContent()       // download as HTML file
+editor.clearAutosaveStorage()  // clear current editor autosave
+editor.removeStorage('autosave_content')
+editor.removeStorageByPrefix('autosave_')
 
 // --- Theme ---
 editor.toggleTheme()           // cycle themes
@@ -419,6 +489,9 @@ editor.execCommand('bold')
 // --- Static ---
 NeikiEditor.registerPlugin({ name, icon, tooltip, action, init })
 NeikiEditor.getPlugins()       // → array of plugins
+NeikiEditor.removeStorageKey('neiki_autosave_article-42_autosave_content')
+NeikiEditor.removeStorageByPrefix('neiki_autosave_')
+NeikiEditor.clearAutosaveStorage()
 ```
 
 ---

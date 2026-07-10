@@ -32,7 +32,7 @@ const editor = new NeikiEditor('#editor', {
 | `contextMenu` | `boolean` | `true` | Enable the custom right-click context menu. Set to `false` to use the browser's native menu instead |
 | `autosaveKey` | `string\|null` | `null` | Custom `localStorage` scope for autosave isolation |
 | `toolbar` | `array` | *(default set)* | Array of toolbar button identifiers |
-| `customClass` | `string\|null` | `null` | Extra CSS class appended to the content area |
+| `customClass` | `string\|null` | `null` | Custom content style class that replaces the default `neiki-content-default-style` class |
 | `showHelp` | `boolean` | `true` | Show Help button in the More menu (⋯) |
 | `imageUploadHandler` | `function\|null` | `null` | Async `(file) => Promise<url>` for server image uploads |
 | `videoUploadHandler` | `function\|null` | `null` | Async `(file) => Promise<url>` for server video uploads |
@@ -146,7 +146,7 @@ See [Advanced Features — Autosave](Advanced-Features#-autosave) for full detai
 
 ### `customClass`
 
-Appends an extra CSS class to the content area alongside the default `neiki-content` class:
+Replaces the default content typography class while keeping the internal `neiki-content` class that the editor uses for behavior and layout:
 
 ```javascript
 new NeikiEditor('#editor', {
@@ -160,7 +160,7 @@ Renders as:
 <div class="neiki-content my-custom-content" contenteditable="true"></div>
 ```
 
-Use it to apply custom typography without touching the default styles:
+Without `customClass`, the same element renders with `class="neiki-content neiki-content-default-style"`. Use `customClass` when your own CSS should control typography and element styling without inheriting Neiki's default content styles:
 
 ```css
 .my-custom-content {

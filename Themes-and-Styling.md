@@ -79,7 +79,7 @@ Understanding the DOM structure helps when writing custom styles:
     <div class="neiki-toolbar">...</div>
 
     <!-- Content area -->
-    <div class="neiki-content" contenteditable="true">
+    <div class="neiki-content neiki-content-default-style" contenteditable="true">
         <!-- User content here -->
     </div>
 
@@ -99,13 +99,15 @@ When the dark theme is active, `neiki-dark` is added to the container:
 
 ## 🖊️ Custom Content Styles
 
-Use `customClass` to add your own class to the content area without affecting the default styles:
+Use `customClass` to replace the default content typography class with your own class:
 
 ```javascript
 new NeikiEditor('#editor', {
     customClass: 'article-content'
 });
 ```
+
+With no custom class, the content area uses `neiki-content neiki-content-default-style`. With the example above, it uses `neiki-content article-content`, so your CSS can fully define paragraph, heading, list, quote, image, table, and code styles.
 
 ```css
 /* Apply custom typography to the content area */
@@ -177,14 +179,14 @@ You can override built-in styles by targeting Neiki's CSS classes. Use specific 
     font-size: 16px;
 }
 
-/* Style table cells */
-.neiki-editor .neiki-content table td,
-.neiki-editor .neiki-content table th {
+/* Style table cells in the default content style */
+.neiki-editor .neiki-content-default-style table td,
+.neiki-editor .neiki-content-default-style table th {
     padding: 10px 14px;
 }
 
-/* Style inline code */
-.neiki-editor .neiki-content code {
+/* Style inline code in the default content style */
+.neiki-editor .neiki-content-default-style code {
     background: #f1f5f9;
     color: #dc2626;
     border-radius: 3px;
@@ -193,7 +195,7 @@ You can override built-in styles by targeting Neiki's CSS classes. Use specific 
 }
 
 /* Dark mode overrides */
-.neiki-editor.neiki-dark .neiki-content code {
+.neiki-editor.neiki-dark .neiki-content-default-style code {
     background: #1e293b;
     color: #f87171;
 }
