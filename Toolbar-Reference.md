@@ -36,6 +36,7 @@ Basic inline formatting commands.
 | `subscript` | Toggle subscript (`<sub>`) | — |
 | `superscript` | Toggle superscript (`<sup>`) | — |
 | `code` | Toggle inline `<code>` or `<pre><code>` block | — |
+| `formatPainter` | Copy the selected text's inline formatting; select or click the target text to apply it once | — |
 | `removeFormat` | Strip all formatting from selection | — |
 
 > [!NOTE]
