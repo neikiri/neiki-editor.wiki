@@ -329,7 +329,7 @@ A context-sensitive toolbar that appears automatically when text is selected.
 - When an image is selected, the floating toolbar is replaced by the **image-specific toolbar**
 
 > [!NOTE]
-> The floating toolbar is always enabled and cannot be disabled or customized through config.
+> Configure its buttons with `floatingToolbar`, or set `floatingToolbar: false` to disable it. On touch-first devices, the editor uses the browser's native long-press selection controls instead, so the floating toolbar remains hidden.
 
 ---
 

@@ -199,14 +199,20 @@ The `moreMenu` button renders a **⋯** at the right edge of the toolbar. It con
 
 ## 📝 Floating Toolbar
 
-The floating toolbar appears **automatically** when text is selected — it is always enabled and cannot be configured.
+The floating toolbar appears automatically for desktop text selections. Configure its buttons with the `floatingToolbar` option, or set `floatingToolbar: false` to disable it entirely.
 
 | Position | Buttons | Description |
 |---|---|---|
 | Left | ▲ ▼ | Move current block up / down |
 | Right | **B** *I* <u>U</u> ~~S~~ 🔗 | Bold, Italic, Underline, Strikethrough, Insert Link |
 
-When an image is selected, the floating toolbar is replaced by the **image-specific toolbar** (Drag, Replace, Delete).
+Use `moveUp`, `moveDown`, `bold`, `italic`, `underline`, `strikethrough`, `link`, and `'|'` separators to define the layout. For example, removing `link` keeps links unavailable in the floating toolbar:
+
+```javascript
+floatingToolbar: ['moveUp', 'moveDown', '|', 'bold', 'italic', 'underline', 'strikethrough']
+```
+
+On touch-first devices, the floating toolbar stays hidden so it does not overlap the browser's native long-press selection controls. When an image is selected, the floating toolbar is replaced by the **image-specific toolbar** (Drag, Replace, Delete).
 
 ---
 

@@ -32,6 +32,7 @@ const editor = new NeikiEditor('#editor', {
 | `contextMenu` | `boolean` | `true` | Enable the custom right-click context menu. Set to `false` to use the browser's native menu instead |
 | `autosaveKey` | `string\|null` | `null` | Custom `localStorage` scope for autosave isolation |
 | `toolbar` | `array` | *(default set)* | Array of toolbar button identifiers |
+| `floatingToolbar` | `array\|false` | *(full set)* | Floating selection toolbar button configuration; set to `false` to disable it |
 | `customClass` | `string\|null` | `null` | Custom content style class that replaces the default `neiki-content-default-style` class |
 | `showHelp` | `boolean` | `true` | Show Help button in the More menu (⋯) |
 | `imageUploadHandler` | `function\|null` | `null` | Async `(file) => Promise<url>` for server image uploads |
@@ -286,6 +287,18 @@ new NeikiEditor('#editor', {
 - Plugin buttons are referenced by their registered `name`.
 
 For the full list of available buttons, see the [Toolbar Reference](Toolbar-Reference).
+
+### `floatingToolbar`
+
+Configure the toolbar displayed for desktop text selections. It accepts `moveUp`, `moveDown`, `bold`, `italic`, `underline`, `strikethrough`, `link`, and `'|'` separators. Omit an item to hide it, or use `false` to disable the toolbar entirely:
+
+```javascript
+new NeikiEditor('#editor', {
+    floatingToolbar: ['bold', 'italic', 'underline', 'strikethrough']
+});
+```
+
+On touch-first devices, the editor does not show this toolbar because the browser's native long-press selection controls are used instead.
 
 **Default toolbar** (all features):
 
