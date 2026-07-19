@@ -107,6 +107,7 @@ When an image is selected, a contextual toolbar appears:
 | Button | Description |
 |---|---|
 | ⠿ Drag handle | Click and drag to reposition the image |
+| Edit | Open a pre-filled dialog to update the image URL, alt text, width, or file without reinserting it |
 | Replace | Open file picker to swap the current image |
 | Delete | Remove the selected image |
 
@@ -134,7 +135,7 @@ new NeikiEditor('#editor', {
 });
 ```
 
-Inserted videos render as `<video controls>` elements. They can be resized and repositioned just like images.
+Inserted videos render as `<video controls>` elements. They can be resized and repositioned just like images. Select a video and use **Edit** in its contextual toolbar to update its URL, title, width, or file without reinserting it.
 
 ---
 
@@ -241,7 +242,7 @@ new NeikiEditor('#editor', {
 
 ## 🔍 Find & Replace
 
-Open via the `findReplace` toolbar button. The bar appears at the top of the editor content area.
+Open via the `findReplace` toolbar button. It opens as a draggable, non-modal panel above the editor content, so you can reposition it and continue editing while searching.
 
 | Feature | Description |
 |---|---|
@@ -335,10 +336,10 @@ A context-sensitive toolbar that appears automatically when text is selected.
 
 ## 🔀 Block Drag & Drop Reordering
 
-Hover over any content block to reveal a **grip handle** (⠿) on the left margin:
+Hover over any content block to reveal a **grip handle** (⠿) in a dedicated left gutter:
 
 1. Move cursor near any top-level block (paragraph, heading, table, image, list, blockquote)
-2. A grip icon (⠿) appears on the left
+2. A grip icon (⠿) appears in the left gutter without covering the editable text
 3. Click and drag to a new position
 4. A **ghost preview** follows the cursor
 5. A **dashed placeholder** shows the target drop position

@@ -29,7 +29,7 @@ const editor = new NeikiEditor('#editor', {
 | `readonly` | `boolean` | `false` | Make editor read-only (visible but not editable) |
 | `theme` | `string` | `'light'` | Initial theme: `'light'`, `'dark'`, `'blue'`, `'dark-blue'`, `'midnight'`, `'void'`, `'autumn'`, `'dracula'` |
 | `language` | `string` | `'en'` | UI language: `en`, `cs`, `zh`, `es`, `de`, `fr`, `pt`, `ja` |
-| `contextMenu` | `boolean` | `true` | Enable the custom right-click context menu. Set to `false` to use the browser's native menu instead |
+| `contextMenu` | `boolean` | `true` | Enable the custom desktop right-click context menu. Touch input uses the browser's native menu for long-press text selection; set to `false` to use the native menu everywhere |
 | `autosaveKey` | `string\|null` | `null` | Custom `localStorage` scope for autosave isolation |
 | `toolbar` | `array` | *(default set)* | Array of toolbar button identifiers |
 | `floatingToolbar` | `array\|false` | *(full set)* | Floating selection toolbar button configuration; set to `false` to disable it |
@@ -93,7 +93,7 @@ new NeikiEditor('#editor', {
 
 ### `contextMenu`
 
-Enable or disable the custom right-click context menu in the content area (Undo, Redo, Cut, Copy, Paste, Paste as Plain Text, Select All, Remove Formatting). When set to `false`, the browser's native context menu is shown instead.
+Enable or disable the custom desktop right-click context menu in the content area (Undo, Redo, Cut, Copy, Paste, Paste as Plain Text, Select All, Remove Formatting). Touch input always retains the browser's native context menu so long-press text selection and editing controls work normally. When set to `false`, the browser's native context menu is used on every device.
 
 ```javascript
 new NeikiEditor('#editor', {
