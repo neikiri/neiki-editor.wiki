@@ -242,7 +242,7 @@ new NeikiEditor('#editor', {
 
 ## 🔍 Find & Replace
 
-Open via the `findReplace` toolbar button. It opens as a draggable, non-modal panel above the editor content, so you can reposition it and continue editing while searching.
+Open via the `findReplace` toolbar button. It opens as a draggable, non-modal panel above the editor content, so you can reposition it and continue editing while searching. The panel uses viewport positioning and remains where you placed it while the page or editor content scrolls.
 
 | Feature | Description |
 |---|---|

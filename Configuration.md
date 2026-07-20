@@ -37,6 +37,7 @@ const editor = new NeikiEditor('#editor', {
 | `showHelp` | `boolean` | `true` | Show Help button in the More menu (⋯) |
 | `imageUploadHandler` | `function\|null` | `null` | Async `(file) => Promise<url>` for server image uploads |
 | `videoUploadHandler` | `function\|null` | `null` | Async `(file) => Promise<url>` for server video uploads |
+| `viewCodeEditor` | `object\|function\|null` | `null` | Third-party source-editor adapter or `(container, initialValue, editor) => adapter` factory; adapters implement `getValue()` and `setValue(value)` |
 | `translations` | `object` | `{}` | Custom/override translation strings |
 | `onChange` | `function\|null` | `null` | Callback fired on every content change |
 | `onSave` | `function\|null` | `null` | Callback fired on save (`Ctrl+S` or More → Save) |
@@ -212,6 +213,31 @@ new NeikiEditor('#editor', {
     }
 });
 ```
+
+---
+
+### `viewCodeEditor`
+
+Replace the built-in HTML source textarea with any third-party code editor. Provide either an adapter directly or a factory that receives the source-view container, initial formatted HTML, and Neiki editor instance. The adapter must implement `getValue()` and `setValue(value)`; `destroy()` is optional and is called during `editor.destroy()`.
+
+```javascript
+new NeikiEditor('#editor', {
+    viewCodeEditor: function(container, initialValue) {
+        const codeEditor = createEditor(container, {
+            language: 'xml',
+            value: initialValue
+        });
+
+        return {
+            getValue: () => codeEditor.getValue(),
+            setValue: value => codeEditor.setValue(value),
+            destroy: () => codeEditor.destroy?.()
+        };
+    }
+});
+```
+
+The source editor is initialized only after Neiki creates its source-view container. This avoids querying a `.neiki-code-view-editor` element before it exists.
 
 ---
 

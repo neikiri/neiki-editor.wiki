@@ -4,6 +4,30 @@
 
 ---
 
+## [3.10.0]
+- Fixed the non-modal Find & Replace panel so it remains in place in the viewport while the page or editor content is scrolled.
+- Fixed HTML source mode opening at the last line by no longer forcing focus into the built-in source textarea; source mode now preserves the editor scroll position.
+- Added the `viewCodeEditor` configuration option for replacing the built-in HTML source textarea with a third-party editor adapter or factory.
+- Fixed block drag-and-drop reordering when dragging a block upward.
+- Added public `editor.createModal(content, options)` and `editor.closeModal()` APIs so plugins can open themed custom modals.
+
+---
+
+## [3.9.0]
+- On touch context-menu interactions, menus now fall back to the browser's native UI, preserving smooth long-press text selection and editing controls.
+- Added Edit actions to selected image and video toolbars. Existing media now opens a pre-filled dialog that can update its URL, alternative text or title, width, or file without reinserting the element.
+- Added a dedicated desktop gutter for the block drag handle so it no longer overlaps the first character of editable content, and fixed the handle disappearing while the cursor crossed that gutter on the way to it.
+- Reworked Find & Replace into a non-modal, draggable panel so searching and replacing no longer blocks interaction with editor content.
+- Preserved supported top-level `<div>` elements and their safe attributes when switching between HTML source and visual mode, preventing custom classes from being stripped during later edits.
+
+---
+
+## [3.8.0]
+- Added the `formatPainter` toolbar button, which copies the selected text's inline formatting and applies it once to the next selected or clicked text. It appears directly before `removeFormat` in the default toolbar.
+- Added `toolbar.formatPainter` translations in all 8 built-in languages (en, cs, zh, es, de, fr, pt, ja).
+
+---
+
 ## [3.7.0]
 - Fixed mobile text selection controls overlapping the floating toolbar by leaving long-press selections to the browser's native controls on touch-first devices.
 - Added the `floatingToolbar` configuration option for choosing Floating Toolbar buttons or disabling it entirely; `link` can now be omitted to match the main toolbar.

@@ -237,6 +237,27 @@ editor.downloadContent();
 
 ---
 
+### `createModal(content, options)` / `closeModal()`
+
+Open or close a themed custom modal. `content` may be HTML or a DOM node; `options.className` adds a class to the modal wrapper. Buttons with `.neiki-modal-close` or `data-action="cancel"` close it automatically. The method returns the modal element so plugins can bind their own actions.
+
+```javascript
+const modal = editor.createModal(`
+  <div class="neiki-modal-header">
+    <h3>Insert block</h3>
+    <button class="neiki-modal-close" type="button">×</button>
+  </div>
+  <div class="neiki-modal-body">Custom modal content</div>
+`);
+
+modal.querySelector('[data-action="insert"]')?.addEventListener('click', () => {
+  editor.insertHTML('<p>Inserted by a plugin.</p>');
+  editor.closeModal();
+});
+```
+
+---
+
 ## Storage Cleanup Methods
 
 ### `clearAutosaveStorage()`

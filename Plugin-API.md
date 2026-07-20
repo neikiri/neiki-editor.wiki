@@ -43,6 +43,40 @@ new NeikiEditor('#editor', {
 
 ---
 
+## 🪟 Custom Plugin Modal
+
+Plugins receive the editor instance, so they can open a themed modal through `editor.createModal()`. It accepts HTML or a DOM node and returns the modal element. Buttons with `.neiki-modal-close` or `data-action="cancel"` close automatically; call `editor.closeModal()` after a custom action completes.
+
+```javascript
+NeikiEditor.registerPlugin({
+    name: 'insert-block',
+    icon: '<svg viewBox="0 0 24 24">...</svg>',
+    tooltip: 'Insert Block',
+    action: function(editor) {
+        const modal = editor.createModal(`
+            <div class="neiki-modal-header">
+                <h3>Insert block</h3>
+                <button class="neiki-modal-close" type="button">×</button>
+            </div>
+            <div class="neiki-modal-body">
+                <input class="neiki-input" name="text" placeholder="Block text">
+            </div>
+            <div class="neiki-modal-footer">
+                <button class="neiki-btn neiki-btn-secondary" type="button" data-action="cancel">Cancel</button>
+                <button class="neiki-btn neiki-btn-primary" type="button" data-action="insert">Insert</button>
+            </div>
+        `);
+
+        modal.querySelector('[data-action="insert"]').addEventListener('click', function() {
+            editor.insertHTML('<p>' + modal.querySelector('[name="text"]').value + '</p>');
+            editor.closeModal();
+        });
+    }
+});
+```
+
+---
+
 ## 📊 Plugin Properties
 
 | Property | Type | Required | Description |
