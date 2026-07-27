@@ -31,6 +31,7 @@ const editor = new NeikiEditor('#editor', {
 | `language` | `string` | `'en'` | UI language: `en`, `cs`, `zh`, `es`, `de`, `fr`, `pt`, `ja` |
 | `contextMenu` | `boolean` | `true` | Enable the custom desktop right-click context menu. Touch input uses the browser's native menu for long-press text selection; set to `false` to use the native menu everywhere |
 | `autosaveKey` | `string\|null` | `null` | Custom `localStorage` scope for autosave isolation |
+| `baseUrl` | `string\|null` | `null` | Absolute base URL used to render relative links and media while preserving relative URLs in output |
 | `toolbar` | `array` | *(default set)* | Array of toolbar button identifiers |
 | `floatingToolbar` | `array\|false` | *(full set)* | Floating selection toolbar button configuration; set to `false` to disable it |
 | `customClass` | `string\|null` | `null` | Custom content style class that replaces the default `neiki-content-default-style` class |
@@ -74,6 +75,19 @@ new NeikiEditor('#editor', {
 
 > [!TIP]
 > With `maxHeight: null` (default), the editor grows with content and the toolbar becomes sticky — it stays visible while the user scrolls through long documents.
+
+---
+
+### `baseUrl`
+
+Set an absolute deployment URL to render relative link and media URLs in the editor. The original relative `href` and `src` values are preserved in saved HTML and source mode.
+
+```javascript
+new NeikiEditor('#content', {
+    baseUrl: 'https://www.example.com/'
+});
+// Saved content may use /images/demo.png, /videos/demo.mp4, and /page/article.html.
+```
 
 ---
 

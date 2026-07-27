@@ -28,4 +28,4 @@
 
 ---
 
-<sub>v3.10.0 · [AGPLv3](https://github.com/neikiri/neiki-editor/blob/main/LICENSE) · [Live Demo](https://neikiri.dev/editor)</sub>
+<sub>v3.11.0 · [AGPLv3](https://github.com/neikiri/neiki-editor/blob/main/LICENSE) · [Live Demo](https://neikiri.dev/editor)</sub>

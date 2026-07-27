@@ -52,6 +52,7 @@ Dropdowns and pickers for typography and color.
 |---|---|---|
 | `heading` | Select | Paragraph, H1–H6. Always defaults to "Paragraph" — never shows blank. |
 | `fontSize` | Widget | Custom size widget: **[−]** / **[+]** buttons, text input, and preset dropdown (8–96px) |
+| `lineHeight` | Editable numeric field | Apply a preset or custom line height from 0.1 to 10 to the current block or selection |
 | `fontFamily` | Select | Sans Serif (Arial), Serif (Georgia), Monospace (Consolas), Cursive (Comic Sans MS) |
 | `foreColor` | Color picker | Text color — preset palette, native color input, hex input |
 | `backColor` | Color picker | Background highlight — same picker controls as `foreColor` |
@@ -252,7 +253,7 @@ toolbar: [
 toolbar: [
     'viewCode', 'undo', 'redo', 'findReplace', '|',
     'bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'code', 'removeFormat', '|',
-    'heading', 'fontFamily', 'fontSize', '|',
+    'heading', 'fontFamily', 'fontSize', 'lineHeight', '|',
     'foreColor', 'backColor', '|',
     'alignLeft', 'alignCenter', 'alignRight', 'alignJustify', '|',
     'indent', 'outdent', '|',
