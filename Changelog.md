@@ -4,6 +4,10 @@
 
 ---
 
+## [3.12.0]
+- Moved the built-in theme selector from the More menu to the default toolbar, immediately before the More button (⋯).
+- Reorganized the More menu into file actions, editor settings, destructive action, and Help sections; Autosave now shows an aligned On/Off status.
+
 ## [3.11.0]
 - Added the `baseUrl` option for rendering relative link, image, and video URLs against a deployment-specific base while preserving relative URLs in saved HTML.
 - Fixed the `lineHeight` control so it consistently applies the chosen or typed value to the saved editor selection, and made its input, arrow, and dropdown text theme-compatible.
@@ -16,7 +20,7 @@
 
 ---
 
-## [3.11.0]
+## [3.10.0]
 - Fixed the non-modal Find & Replace panel so it remains in place in the viewport while the page or editor content is scrolled.
 - Fixed HTML source mode opening at the last line by no longer forcing focus into the built-in source textarea; source mode now preserves the editor scroll position.
 - Added the `viewCodeEditor` configuration option for replacing the built-in HTML source textarea with a third-party editor adapter or factory.

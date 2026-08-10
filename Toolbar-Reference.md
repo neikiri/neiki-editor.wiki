@@ -178,21 +178,30 @@ Inserted videos render as `<video controls>` and can be resized/repositioned lik
 
 ---
 
+## ☀️ Theme Selector
+
+Use `themeToggle` to render the built-in theme selector. The default toolbar puts it immediately before `moreMenu`, so a user can change the editor appearance without opening an overflow menu.
+
+| Identifier | Type | Description |
+|---|---|---|
+| `themeToggle` | Select | Choose Light, Dark, Blue, Dark Blue, Midnight, Void, Autumn, or Dracula. The choice is persisted globally in `localStorage`. |
+
+---
+
 ## ⋯ More Menu
 
-The `moreMenu` button renders a **⋯** at the right edge of the toolbar. It contains:
+The `moreMenu` button renders a **⋯** at the right edge of the toolbar. Its actions are grouped for a more balanced layout:
 
-| Item | Description |
-|---|---|
-| **Save** | Triggers the `onSave` callback (also: `Ctrl+S`) |
-| **Preview** | Opens a preview modal with rendered content |
-| **Download** | Downloads editor content as an `.html` file |
-| **Print** | Opens the browser's print dialog |
-| **Autosave** | Toggle autosave to `localStorage` |
-| **Clear all** | Clear all content (styled red — destructive) |
-| **Change theme** | Select Light, Dark, Blue, Dark Blue, Midnight, Void, Autumn, or Dracula |
-| **Fullscreen** | Toggle fullscreen editing mode |
-| **Help** | Show help modal (author, version, GitHub link) |
+| Group | Item | Description |
+|---|---|---|
+| File | **Save** | Triggers the `onSave` callback (also: `Ctrl+S`) |
+| File | **Preview** | Opens a preview modal with rendered content |
+| File | **Download** | Downloads editor content as an `.html` file |
+| File | **Print** | Opens the browser's print dialog |
+| Editor | **Autosave** | Toggle autosave to `localStorage`; its aligned On/Off state shows the current setting |
+| Editor | **Fullscreen** | Toggle fullscreen editing mode |
+| Content | **Clear all** | Clear all content (styled red — destructive) |
+| Help | **Help** | Show help modal (author, version, GitHub link) |
 
 > [!TIP]
 > You can hide the Help item with `showHelp: false` in config.
@@ -259,7 +268,7 @@ toolbar: [
     'indent', 'outdent', '|',
     'bulletList', 'numberedList', 'blockquote', 'horizontalRule', '|',
     'insertDropdown', '|',
-    'moreMenu'
+    'themeToggle', 'moreMenu'
 ]
 ```
 
