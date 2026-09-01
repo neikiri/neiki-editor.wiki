@@ -6,7 +6,7 @@
 
 ## 🎨 Built-in Themes
 
-Neiki's Editor ships with eight themes:
+Neiki's Editor ships with twelve themes:
 
 | Theme | Identifier | Description |
 |---|---|---|
@@ -18,6 +18,10 @@ Neiki's Editor ships with eight themes:
 | **Void** | `'void'` | Dark purple cyberpunk theme with neon-purple glow accents. |
 | **Autumn** | `'autumn'` | Warm retro theme with a brown background and orange accents. |
 | **Dracula** | `'dracula'` | The official [Dracula theme](https://draculatheme.com) palette — dark purple-blue background with pink, purple, green, and yellow accents. |
+| **Catppuccin Latte** | `'catppuccin-latte'` | The official [Catppuccin](https://catppuccin.com) light flavor — pastel light palette with mauve accents. |
+| **Catppuccin Frappé** | `'catppuccin-frappe'` | The official [Catppuccin](https://catppuccin.com) Frappé flavor — pastel dark palette on a slate blue background. |
+| **Catppuccin Macchiato** | `'catppuccin-macchiato'` | The official [Catppuccin](https://catppuccin.com) Macchiato flavor — pastel dark palette on a deep indigo background. |
+| **Catppuccin Mocha** | `'catppuccin-mocha'` | The official [Catppuccin](https://catppuccin.com) Mocha flavor — pastel dark palette on the darkest charcoal background. |
 
 ---
 
@@ -43,9 +47,13 @@ editor.setTheme('midnight');
 editor.setTheme('void');
 editor.setTheme('autumn');
 editor.setTheme('dracula');
+editor.setTheme('catppuccin-latte');
+editor.setTheme('catppuccin-frappe');
+editor.setTheme('catppuccin-macchiato');
+editor.setTheme('catppuccin-mocha');
 
 // Cycle to the next theme
-editor.toggleTheme();   // light → dark → blue → dark-blue → midnight → void → autumn → dracula → light
+editor.toggleTheme();   // light → dark → blue → dark-blue → midnight → void → autumn → dracula → catppuccin-latte → catppuccin-frappe → catppuccin-macchiato → catppuccin-mocha → light
 ```
 
 ### Via the More menu

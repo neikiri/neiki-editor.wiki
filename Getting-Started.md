@@ -17,7 +17,7 @@ One line. CSS is bundled automatically. Always loads the latest version:
 ### Option 2 — Pin a Specific Version
 
 ```html
-<script src="https://cdn.neikiri.dev/neiki-editor/3.12.0/neiki-editor.min.js"></script>
+<script src="https://cdn.neikiri.dev/neiki-editor/3.13.0/neiki-editor.min.js"></script>
 ```
 
 ### Option 3 — Separate CSS + JS
@@ -27,9 +27,9 @@ One line. CSS is bundled automatically. Always loads the latest version:
 <link rel="stylesheet" href="https://cdn.neikiri.dev/neiki-editor/neiki-editor.css">
 <script src="https://cdn.neikiri.dev/neiki-editor/neiki-editor.js"></script>
 
-<!-- Pinned to 3.12.0 -->
-<link rel="stylesheet" href="https://cdn.neikiri.dev/neiki-editor/3.12.0/neiki-editor.css">
-<script src="https://cdn.neikiri.dev/neiki-editor/3.12.0/neiki-editor.js"></script>
+<!-- Pinned to 3.13.0 -->
+<link rel="stylesheet" href="https://cdn.neikiri.dev/neiki-editor/3.13.0/neiki-editor.css">
+<script src="https://cdn.neikiri.dev/neiki-editor/3.13.0/neiki-editor.js"></script>
 ```
 
 ### Option 4 — jsDelivr (Alternative CDN)
@@ -39,7 +39,7 @@ One line. CSS is bundled automatically. Always loads the latest version:
 <script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@latest/dist/neiki-editor.min.js"></script>
 
 <!-- Pinned -->
-<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@3.12.0/dist/neiki-editor.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/neikiri/neiki-editor@3.13.0/dist/neiki-editor.min.js"></script>
 ```
 
 ### Option 5 — Self-Hosted
