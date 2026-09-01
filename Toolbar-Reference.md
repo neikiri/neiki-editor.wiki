@@ -184,7 +184,7 @@ Use `themeToggle` to render the built-in theme selector. The default toolbar put
 
 | Identifier | Type | Description |
 |---|---|---|
-| `themeToggle` | Select | Choose Light, Dark, Blue, Dark Blue, Midnight, Void, Autumn, Dracula, Catppuccin Latte, Catppuccin Frappé, Catppuccin Macchiato, or Catppuccin Mocha. The choice is persisted globally in `localStorage`. |
+| `themeToggle` | Select | Choose Light, Dark, Blue, Dark Blue, Midnight, Void, or Autumn. The choice is persisted globally in `localStorage`. |
 
 ---
 

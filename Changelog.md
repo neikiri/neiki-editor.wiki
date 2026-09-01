@@ -4,11 +4,8 @@
 
 ---
 
-## [3.13.0]
-- Added four new built-in themes: `catppuccin-latte`, `catppuccin-frappe`, `catppuccin-macchiato`, and `catppuccin-mocha` — the official [Catppuccin](https://catppuccin.com) palette; Latte is a pastel light flavor, while Frappé, Macchiato, and Mocha are progressively darker pastel flavors with mauve accents
-- Added Catppuccin-specific HTML code view syntax highlighting for tags, attributes, strings, and comments in all four flavors
-- Added `theme.catppuccinLatte`, `theme.catppuccinFrappe`, `theme.catppuccinMacchiato`, and `theme.catppuccinMocha` translation keys to all 8 built-in languages (en, cs, zh, es, de, fr, pt, ja)
-- Updated README and wiki documentation to reflect all twelve built-in themes
+## [3.14.0]
+- Added manifest-based third-party theme discovery through `themes/index.json` and the `themesUrl` configuration; packages include metadata, CSS, an optional manual registration entry point, and a license.
 
 ---
 
@@ -71,12 +68,6 @@
 - Added `neiki-content-default-style` as the default content typography class. When `customClass` is set, the custom class replaces this default style class while the internal `neiki-content` class remains for editor behavior.
 - Added autosave/localStorage cleanup APIs: `editor.clearAutosaveStorage()`, `editor.removeStorage(key)`, `editor.removeStorageByPrefix(prefix)`, `NeikiEditor.removeStorageKey(key)`, `NeikiEditor.removeStorageByPrefix(prefix)`, and `NeikiEditor.clearAutosaveStorage(prefix)`.
 - Updated README and wiki documentation for custom content styling and autosave cleanup.
-
-## [3.4.0]
-- Added new built-in theme: `dracula` — the official [Dracula theme](https://draculatheme.com) palette, with a dark purple-blue background (`#282a36`) and pink/purple/green/yellow accents
-- Added Dracula-specific HTML code view syntax highlighting for tags, attributes, and strings
-- Added `theme.dracula` translation key to all 8 built-in languages (en, cs, zh, es, de, fr, pt, ja)
-- Updated README documentation to reflect all eight built-in themes
 
 ## [3.3.0]
 - Added new built-in theme: `autumn` — a warm retro theme inspired by the Gruvbox palette, with a brown background and orange accents (`#fe8019`)

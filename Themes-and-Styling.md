@@ -1,12 +1,12 @@
 # 🎨 Themes & Styling
 
-> How to use built-in themes, customize colors, and style editor content with CSS.
+> How to use built-in and third-party themes, customize colors, and style editor content with CSS.
 
 ---
 
 ## 🎨 Built-in Themes
 
-Neiki's Editor ships with twelve themes:
+Neiki's Editor ships with seven themes:
 
 | Theme | Identifier | Description |
 |---|---|---|
@@ -17,13 +17,36 @@ Neiki's Editor ships with twelve themes:
 | **Midnight** | `'midnight'` | Near-black background, purple-pink accents. |
 | **Void** | `'void'` | Dark purple cyberpunk theme with neon-purple glow accents. |
 | **Autumn** | `'autumn'` | Warm retro theme with a brown background and orange accents. |
-| **Dracula** | `'dracula'` | The official [Dracula theme](https://draculatheme.com) palette — dark purple-blue background with pink, purple, green, and yellow accents. |
-| **Catppuccin Latte** | `'catppuccin-latte'` | The official [Catppuccin](https://catppuccin.com) light flavor — pastel light palette with mauve accents. |
-| **Catppuccin Frappé** | `'catppuccin-frappe'` | The official [Catppuccin](https://catppuccin.com) Frappé flavor — pastel dark palette on a slate blue background. |
-| **Catppuccin Macchiato** | `'catppuccin-macchiato'` | The official [Catppuccin](https://catppuccin.com) Macchiato flavor — pastel dark palette on a deep indigo background. |
-| **Catppuccin Mocha** | `'catppuccin-mocha'` | The official [Catppuccin](https://catppuccin.com) Mocha flavor — pastel dark palette on the darkest charcoal background. |
 
 ---
+
+## 📦 Third-Party Themes
+
+Since version 3.14.0, themes are discovered from a central manifest. Copy a downloaded package folder beneath the editor's [themes](../themes) folder and add its metadata paths to `themes/index.json`. Each package is self-contained with `theme.json`, `theme.css`, `theme.js`, and `LICENSE`. The default central manifest loads automatically when an editor is created.
+
+```json
+{
+    "themes": ["forest/theme.json"]
+}
+```
+
+Use `themesUrl` to point to another manifest folder, or `themesUrl: false` to opt out. The theme picker automatically includes loaded themes, which also work with `setTheme()`, `toggleTheme()`, and the existing global `localStorage` preference.
+
+### Authoring a theme
+
+```javascript
+{
+    "name": "forest",
+    "label": "Forest",
+    "dark": true,
+    "entry": "theme.js",
+    "stylesheet": "theme.css",
+    "version": "1.0.0",
+    "license": "MIT"
+}
+```
+
+Use `.neiki-editor.neiki-theme-forest`, `.neiki-modal-overlay.neiki-theme-forest`, and `.neiki-context-menu.neiki-theme-forest` in `theme.css` to set editor variables. `name` accepts lowercase letters, numbers, and hyphens; `label` is deliberately owned by the package rather than Neiki's built-in translations. `theme.js` may call `NeikiEditor.registerTheme()` for manual script-tag installs. Use `NeikiEditor.getThemes()` to inspect loaded themes or `NeikiEditor.loadThemes('/themes/')` to load another manifest.
 
 ## 🔧 Setting the Theme
 
@@ -46,14 +69,11 @@ editor.setTheme('dark-blue');
 editor.setTheme('midnight');
 editor.setTheme('void');
 editor.setTheme('autumn');
-editor.setTheme('dracula');
-editor.setTheme('catppuccin-latte');
-editor.setTheme('catppuccin-frappe');
-editor.setTheme('catppuccin-macchiato');
-editor.setTheme('catppuccin-mocha');
+// Any registered external theme works too
+editor.setTheme('forest');
 
-// Cycle to the next theme
-editor.toggleTheme();   // light → dark → blue → dark-blue → midnight → void → autumn → dracula → catppuccin-latte → catppuccin-frappe → catppuccin-macchiato → catppuccin-mocha → light
+// Cycle through built-in and registered themes
+editor.toggleTheme();
 ```
 
 ### Via the More menu

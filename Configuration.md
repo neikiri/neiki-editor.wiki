@@ -27,7 +27,8 @@ const editor = new NeikiEditor('#editor', {
 | `autofocus` | `boolean` | `false` | Automatically focus the editor on initialization |
 | `spellcheck` | `boolean` | `true` | Enable browser spellcheck |
 | `readonly` | `boolean` | `false` | Make editor read-only (visible but not editable) |
-| `theme` | `string` | `'light'` | Initial theme: `'light'`, `'dark'`, `'blue'`, `'dark-blue'`, `'midnight'`, `'void'`, `'autumn'`, `'dracula'`, `'catppuccin-latte'`, `'catppuccin-frappe'`, `'catppuccin-macchiato'`, `'catppuccin-mocha'` |
+| `theme` | `string` | `'light'` | Initial built-in theme: `'light'`, `'dark'`, `'blue'`, `'dark-blue'`, `'midnight'`, `'void'`, or `'autumn'`; any registered third-party theme name also works since version 3.14.0 |
+| `themesUrl` | `string\|false` | `'themes/'` | Folder containing `index.json` for automatic third-party theme discovery since version 3.14.0; set to `false` to disable loading |
 | `language` | `string` | `'en'` | UI language: `en`, `cs`, `zh`, `es`, `de`, `fr`, `pt`, `ja` |
 | `contextMenu` | `boolean` | `true` | Enable the custom desktop right-click context menu. Touch input uses the browser's native menu for long-press text selection; set to `false` to use the native menu everywhere |
 | `autosaveKey` | `string\|null` | `null` | Custom `localStorage` scope for autosave isolation |
@@ -97,7 +98,7 @@ Set the initial color theme. The user can change themes at runtime via the More 
 
 ```javascript
 new NeikiEditor('#editor', {
-    theme: 'dark'   // 'light' | 'dark' | 'blue' | 'dark-blue' | 'midnight' | 'void' | 'autumn' | 'dracula' | 'catppuccin-latte' | 'catppuccin-frappe' | 'catppuccin-macchiato' | 'catppuccin-mocha'
+    theme: 'dark'   // 'light' | 'dark' | 'blue' | 'dark-blue' | 'midnight' | 'void' | 'autumn'
 });
 ```
 

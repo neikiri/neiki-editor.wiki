@@ -294,7 +294,7 @@ const removed = editor.removeStorageByPrefix('autosave_');
 
 ### `toggleTheme()`
 
-Cycle to the next built-in theme (Light → Dark → Blue → Dark Blue → Midnight → Void → Autumn → Dracula → Catppuccin Latte → Catppuccin Frappé → Catppuccin Macchiato → Catppuccin Mocha → Light → ...).
+Cycle to the next built-in or registered third-party theme.
 
 ```javascript
 editor.toggleTheme();
@@ -307,22 +307,27 @@ editor.toggleTheme();
 Set a specific theme by name.
 
 ```javascript
-editor.setTheme('dark');       // 'light' | 'dark' | 'blue' | 'dark-blue' | 'midnight' | 'void' | 'autumn' | 'dracula' | 'catppuccin-latte' | 'catppuccin-frappe' | 'catppuccin-macchiato' | 'catppuccin-mocha'
+editor.setTheme('dark');       // a built-in or registered third-party theme name
 editor.setTheme('light');
 editor.setTheme('blue');
 editor.setTheme('dark-blue');
 editor.setTheme('midnight');
 editor.setTheme('void');
 editor.setTheme('autumn');
-editor.setTheme('dracula');
-editor.setTheme('catppuccin-latte');
-editor.setTheme('catppuccin-frappe');
-editor.setTheme('catppuccin-macchiato');
-editor.setTheme('catppuccin-mocha');
 ```
 
 > [!NOTE]
 > The selected theme is persisted to `localStorage` and applies globally to all editor instances on the page.
+
+### `NeikiEditor.registerTheme(theme)` / `NeikiEditor.getThemes()`
+
+Since version 3.14.0, `registerTheme()` supports direct script-tag registration. For automatic package discovery, use `loadThemes(url)` or the `themesUrl` configuration. A theme requires a lowercase, hyphenated `name` and a picker `label`; optional `dark`, `cssUrl`, and inline `css` properties control styling. `getThemes()` returns built-in and registered metadata.
+
+```javascript
+NeikiEditor.registerTheme({ name: 'forest', label: 'Forest', dark: true, cssUrl: '/themes/forest.css' });
+NeikiEditor.getThemes();
+NeikiEditor.loadThemes('/themes/');
+```
 
 ---
 
